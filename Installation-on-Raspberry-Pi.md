@@ -14,7 +14,7 @@ SSH access will be used for all commands. To enable SSH, add a blank file named 
 # Compiling ffmpeg
 Follow [this guide](https://pimylifeup.com/compiling-ffmpeg-raspberry-pi/) to compile ffmpeg, but in the "Compiling FFmpeg on your Raspberry Pi" section, use the Git link for ffmpeg-hls-pts-discontinuity-reclock `https://github.com/jjustman/ffmpeg-hls-pts-discontinuity-reclock.git` instead of the main ffmpeg source. This will be used in place of the normal ffmpeg.
 
-(Optional) To save on compiling time, you can skip the compiling instructions libraries you won't need and remove their flags from the `configure` command. At minimum, the Fraunhofer FDK AAC library is needed for AAC audio. The following command will work for only transcoding MP4 video with AAC audio for Twitch:
+(Optional) To save on compiling time, you can skip the compiling instructions for libraries you won't need and remove their flags from the `configure` command. At minimum, the Fraunhofer FDK AAC library is needed for AAC audio. The following command will work for only transcoding MP4 video with AAC audio for Twitch:
 ```
 cd ~ && git clone --depth 1 https://github.com/jjustman/ffmpeg-hls-pts-discontinuity-reclock.git \
   && cd ~/ffmpeg-hls-pts-discontinuity-reclock \
