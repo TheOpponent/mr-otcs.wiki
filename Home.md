@@ -4,7 +4,8 @@ Welcome to the Mr. OTCS wiki!
 - [[Installation on Raspberry Pi]], using ffmpeg and nginx
 - [[Installation on Windows]], using VLC (no streaming)
 
-# Why Mr. OTCS?
+# FAQ
+## Why Mr. OTCS?
 This script was created to run the [Old Timey Computer Show](https://www.twitch.tv/oldtimeycomputershow), a 24/7 curated showcase of video tapes and films on computers and video games from the 20th century, including history, promotional material, competitions, tutorials, computer art, and other ephemera. It runs a schedule I chart by hand to run over 100 days before looping. The previous setup consisted of the following:
 - [Atomic Pi](https://www.amazon.com/Atomic-Pi-High-Speed-Peripheral/dp/B07N298F2B), a x86-based single-board computer that can run OBS, albeit barely within its capabilities
 - [mpv](https://mpv.io), a media player with playlist functionality that better suits a continuously running stream than other players like VLC
@@ -18,5 +19,5 @@ I settled for using two ffmpeg processes, one to transcode and output to a local
 
 In April 2021, I finally decided to combine all the knowledge I gathered over the course of two years running the channel and write a Python script that does everything I want for the channel all at once. I'm often asked how I run this channel, and I'm never really satisfied with the answer I give, since it's a very ad-hoc solution that depends on little-known embedded hardware.
 
-# No, I mean, why the name Mr. OTCS?
+## No, I mean, why the name Mr. OTCS?
 It's a working name because I couldn't come up with anything different. Kohran Li would name her creations as Mr. {function name} so I just used that scheme.
