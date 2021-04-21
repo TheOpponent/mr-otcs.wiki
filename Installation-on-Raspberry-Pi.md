@@ -1,9 +1,7 @@
-This page describes the process of setting up Mr. OTCS on a headless Raspberry Pi running Raspberry Pi OS Lite. This guide is tested with Raspberry Pi 4B; earlier models should work but may struggle with higher video resolutions.
-
-SSH access will be used for all commands. To enable SSH, add a blank file named `ssh` to the root of the SD card.
+This page describes the process of setting up Mr. OTCS on a headless Raspberry Pi running Raspberry Pi OS Lite. This guide is tested with Raspberry Pi 4B; earlier models should work but may struggle with higher video resolutions. 
 
 # Requirements
-- Adequate cooling for the Raspberry Pi—in my experience, encoding a 480p30 stream on Raspberry Pi 4B generates a lot of heat and causes throttling without a cooling fan
+- Adequate cooling for the Raspberry Pi—in my experience, encoding even a 480p30 stream on Raspberry Pi 4B generates a lot of heat and causes throttling without a cooling fan
 - Raspberry Pi OS Lite
 - nginx compiled with the RTMP module
 - [ffmpeg-hls-pts-discontinuity-reclock](https://github.com/jjustman/ffmpeg-hls-pts-discontinuity-reclock), a fork of ffmpeg with support for repairing HLS discontinuities
@@ -11,10 +9,21 @@ SSH access will be used for all commands. To enable SSH, add a blank file named 
 - `moreutils`: `sudo apt-get install moreutils`
 - (Recommended) `tmux`: `sudo apt-get install tmux`
 
-# Compiling ffmpeg
-Follow [this guide](https://pimylifeup.com/compiling-ffmpeg-raspberry-pi/) to compile ffmpeg, but in the "Compiling FFmpeg on your Raspberry Pi" section, use the Git link for ffmpeg-hls-pts-discontinuity-reclock `https://github.com/jjustman/ffmpeg-hls-pts-discontinuity-reclock.git` instead of the main ffmpeg source, and in the `./configure` step, change `--enable-librtmp` to `--disable-librtmp`. librtmp is [known to be faulty](http://trac.ffmpeg.org/ticket/7547?cversion=1), so disabling it will prevent files from ending prematurely. ffmpeg's own RTMP functions will be used instead. The resulting `ffmpeg` program will be used in place of the normal ffmpeg. 
+# Prerequisites
+Keep in mind that the Raspberry Pi has a limit of 1080p30 for hardware decoding.
 
-(Optional) To save on compiling time, you can skip the compiling instructions for libraries you won't need and remove their flags from the `configure` command. At minimum, the Fraunhofer FDK AAC library is needed for AAC audio. The following command will work for only transcoding MP4 video with AAC audio for Twitch, without resolution changes:
+SSH access will be used for all commands. To enable SSH, add a blank file named `ssh` to the root of the SD card.
+
+Raspberry Pi OS Lite uses a small `gpu_mem` value by default, so set `gpu_mem=256` in config.txt in the root of the SD card.
+
+# Compiling ffmpeg
+Follow [this guide](https://pimylifeup.com/compiling-ffmpeg-raspberry-pi/) to compile ffmpeg, but also do the following:
+
+In the "Installing the Packages Needed for FFmpeg" section, add `libomxil-bellagio-dev` to the end of the `sudo apt-get install` command.
+
+In the "Compiling FFmpeg on your Raspberry Pi" section, use the Git link for ffmpeg-hls-pts-discontinuity-reclock `https://github.com/jjustman/ffmpeg-hls-pts-discontinuity-reclock.git` instead of the main ffmpeg source, and in the `./configure` step, change `--enable-librtmp` to `--disable-librtmp`. librtmp is [known to be faulty](http://trac.ffmpeg.org/ticket/7547?cversion=1), so disabling it will prevent files from ending prematurely. ffmpeg's own RTMP functions will be used instead. 
+
+To save on compiling time, you can skip the compiling instructions for libraries you won't need based on the videos you'll use for input and remove their flags from the `configure` command. At minimum, the Fraunhofer FDK AAC library is needed for AAC audio. Remember to run `sudo ldconfig` after compiling the modules. The following command will work for only transcoding MP4 video with AAC audio for Twitch:
 ```
 cd ~ && git clone --depth 1 https://github.com/jjustman/ffmpeg-hls-pts-discontinuity-reclock.git \
   && cd ~/ffmpeg-hls-pts-discontinuity-reclock \
@@ -23,6 +32,9 @@ cd ~ && git clone --depth 1 https://github.com/jjustman/ffmpeg-hls-pts-discontin
     --extra-ldflags="-L/usr/local/lib" \
     --extra-libs="-lpthread -lm -latomic" \
     --arch=armel \
+    --enable-mmal \
+    --enable-omx \
+    --enable-omx-rpi \
     --enable-gpl \
     --enable-libfdk-aac \
     --disable-librtmp \
@@ -31,11 +43,10 @@ cd ~ && git clone --depth 1 https://github.com/jjustman/ffmpeg-hls-pts-discontin
     --target-os=linux \
     --enable-pthreads \
     --enable-hardcoded-tables \
+    --disable-doc \
   && make -j$(nproc) \
   && sudo make install
 ```
-
-Note that the linked guide compiles ffmpeg in `~/FFmpeg` rather than `~/ffmpeg-hls-pts-discontinuity-reclock`. If you choose to use this directory, be sure to change the `MEDIA_PLAYER_PATH` in otcs.py and `FFMPEG_PATH` in ffmpeg.sh.
 
 # Compiling and configuring nginx
 Get the necessary programs for building nginx from source:
@@ -84,11 +95,16 @@ rtmp {
 Test the configuration with `sudo /usr/local/nginx/sbin/nginx -t`.
 
 # Configuring otcs.py
-The default values for otcs.py's configuration variables for the media player arguments are set to use ffmpeg-hls-pts-discontinuity-reclock and nginx transcoding and streaming, without any scaling—it assumes that all videos are the same (16:9) resolution. 
+Get the latest .tar.gz file from the [releases](https://github.com/TheOpponent/mr-otcs/releases) and extract it, then set ffmpeg.sh executable:
+```
+tar -xvzf v1.1.0.tar.gz
+cd mr-otcs-v1.1.0
+chmod +x ffmpeg.sh
+```
 
-The script contains explanations for the configuration variables, but if you need to change the output resolution and/or framerate:
+The default values for otcs.py's configuration variables for the media player arguments are set for ffmpeg and nginx transcoding and streaming at 720p30. The script contains explanations for the configuration variables, but if you need to change the stream properties:
 
-In the default `MEDIA_PLAYER_AFTER_ARGUMENTS` value, change the numbers after `-vcodec libx264 -b:v`, `-acodec aac -b:a`, and `-framerate` to suit your stream's needs. Change the number after `-g` to twice the `-framerate`.
+In the default `MEDIA_PLAYER_AFTER_ARGUMENTS` value, change the numbers in `scale=1280x720,fps=30`, `-b:v 4000k, and `-b:a 192k` to suit your stream's needs. If you changed the FPS, change the number after `-g` to twice the new FPS.
 
 # Configuring the ffmpeg script
 The ffmpeg.sh file in the repository contains a simple loop to run the ffmpeg instance that will stream to the remote RTMP server and log errors to a file. It uses `ts`, a program from `moreutils` to write timestamps into stdout, which are then written into the log file. 
