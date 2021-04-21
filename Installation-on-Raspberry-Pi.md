@@ -48,7 +48,10 @@ wget http://nginx.org/download/nginx-1.19.10.tar.gz
 tar -xvzf nginx-1.19.10.tar.gz
 ```
 
-Get the RTMP module from GitHub: `git clone https://github.com/arut/nginx-rtmp-module.git`
+Get the RTMP module from GitHub: 
+```
+git clone https://github.com/arut/nginx-rtmp-module.git ~/nginx-rtmp-module
+```
 
 Navigate into the nginx directory and compile with the RTMP module:
 ```
