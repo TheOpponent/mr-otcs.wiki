@@ -12,7 +12,7 @@ SSH access will be used for all commands. To enable SSH, add a blank file named 
 - (Recommended) `tmux`: `sudo apt-get install tmux`
 
 # Compiling ffmpeg
-Follow [this guide](https://pimylifeup.com/compiling-ffmpeg-raspberry-pi/) to compile ffmpeg, but in the "Compiling FFmpeg on your Raspberry Pi" section, use the Git link for ffmpeg-hls-pts-discontinuity-reclock `https://github.com/jjustman/ffmpeg-hls-pts-discontinuity-reclock.git` instead of the main ffmpeg source. This will be used in place of the normal ffmpeg.
+Follow [this guide](https://pimylifeup.com/compiling-ffmpeg-raspberry-pi/) to compile ffmpeg, but in the "Compiling FFmpeg on your Raspberry Pi" section, use the Git link for ffmpeg-hls-pts-discontinuity-reclock `https://github.com/jjustman/ffmpeg-hls-pts-discontinuity-reclock.git` instead of the main ffmpeg source, and in the `./configure` step, change `--enable-librtmp` to `--disable-librtmp`. librtmp is [known to be faulty](http://trac.ffmpeg.org/ticket/7547?cversion=1), so disabling it will prevent files from ending prematurely. ffmpeg's own RTMP functions will be used instead. The resulting `ffmpeg` program will be used in place of the normal ffmpeg. 
 
 (Optional) To save on compiling time, you can skip the compiling instructions for libraries you won't need and remove their flags from the `configure` command. At minimum, the Fraunhofer FDK AAC library is needed for AAC audio. The following command will work for only transcoding MP4 video with AAC audio for Twitch, without resolution changes:
 ```
@@ -25,7 +25,7 @@ cd ~ && git clone --depth 1 https://github.com/jjustman/ffmpeg-hls-pts-discontin
     --arch=armel \
     --enable-gpl \
     --enable-libfdk-aac \
-    --enable-librtmp \
+    --disable-librtmp \
     --enable-libx264 \
     --enable-nonfree \
     --target-os=linux \
@@ -34,6 +34,8 @@ cd ~ && git clone --depth 1 https://github.com/jjustman/ffmpeg-hls-pts-discontin
   && make -j$(nproc) \
   && sudo make install
 ```
+
+Note that the linked guide compiles ffmpeg in `~/FFmpeg` rather than `~/ffmpeg-hls-pts-discontinuity-reclock`. If you choose to use this directory, be sure to change the `MEDIA_PLAYER_PATH` in otcs.py and `FFMPEG_PATH` in ffmpeg.sh.
 
 # Compiling and configuring nginx
 Get the necessary programs for building nginx from source:
@@ -68,7 +70,7 @@ rtmp {
             hls on;
             hls_path /usr/local/nginx/html/hls;
             hls_fragment 3;
-            hls_playlist_length 30;
+            hls_playlist_length 60;
 
             record off;
         }
