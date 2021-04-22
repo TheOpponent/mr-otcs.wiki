@@ -21,3 +21,6 @@ In April 2021, I finally decided to combine all the knowledge I gathered over th
 
 ## No, I mean, why the name Mr. OTCS?
 It's a working name because I couldn't come up with anything different. Kohran Li would name her creations as Mr. {function name} so I just used that scheme.
+
+## The script loses connection to Twitch once a day.
+This is a limitation of Twitch. Because VODs cannot be longer than 48 hours, the stream is forcibly stopped after 48 hours. ffmpeg.sh restarts the ffmpeg process streaming to Twitch when this occurs, so the interruption to your viewers is minimal.
