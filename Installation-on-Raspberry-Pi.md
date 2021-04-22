@@ -104,7 +104,7 @@ chmod +x ffmpeg.sh
 
 The default values for otcs.py's configuration variables for the media player arguments are set for ffmpeg and nginx transcoding and streaming at 720p30. The script contains explanations for the configuration variables, but if you need to change the stream properties:
 
-In the default `MEDIA_PLAYER_AFTER_ARGUMENTS` value, change the numbers in `scale=1280x720,fps=30`, `-b:v 4000k, and `-b:a 192k` to suit your stream's needs. If you changed the FPS, change the number after `-g` to twice the new FPS.
+In the default `MEDIA_PLAYER_AFTER_ARGUMENTS` value, change the numbers in `scale=1280x720,fps=30`, `-b:v 4000k`, and `-b:a 192k` to suit your stream's needs. If you changed the FPS, change the number after `-g` to twice the new FPS.
 
 # Configuring the ffmpeg script
 The ffmpeg.sh file in the repository contains a simple loop to run the ffmpeg instance that will stream to the remote RTMP server and log errors to a file. It uses `ts`, a program from `moreutils` to write timestamps into stdout, which are then written into the log file. 
