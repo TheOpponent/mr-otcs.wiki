@@ -123,18 +123,18 @@ Press `Ctrl-B` then `N` to navigate between these windows. Press `Ctrl-B` then `
 To reopen the tmux session after disconnecting from SSH, use `tmux attach -t 0`.
 
 # (Optional) Uploading the schedule file to a remote web server
-After the schedule is written, the script can automatically upload it to a remote server. This section assumes SFTP is used to access the server containing the website with the schedule.
+After schedule.js is written, the script can automatically upload it to a remote server. This section assumes SFTP is used to access the server containing the website with the schedule.
 
 Use `sudo pip3 install pysftp` to install `pysftp`, then modify otcs.py:
 - Add `import pysftp` after the other `import` and `from` statements at the top of the file.
 - Search for this block:
 ```python
-    with open(SCHEDULE_PATH,"w") as html_file:
-        html_file.write(html_contents)
+    with open(schedule_json_path,"w+") as schedule_json:
+        schedule_json.write("var json_exported = " + json.dumps(json_out) + ";")
 ```
 - Add the following block after it, changing the details for your connection:
 ```python
     with pysftp.Connection('<server address>',username="<username>",password="<password>",private_key="<private key file>") as sftp:
-        with sftp.cd("<www location on remote server>"):
-            sftp.put(SCHEDULE_PATH)
+        with sftp.cd("<location on remote server with schedule page>"):
+            sftp.put(schedule_json_path)
 ```
