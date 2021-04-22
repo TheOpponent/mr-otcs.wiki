@@ -95,7 +95,7 @@ rtmp {
 Test the configuration with `sudo /usr/local/nginx/sbin/nginx -t`.
 
 # Configuring otcs.py
-Get the latest .tar.gz file from the [releases](https://github.com/TheOpponent/mr-otcs/releases) and extract it, then set ffmpeg.sh executable:
+Get the latest .tar.gz file from the [releases](https://github.com/TheOpponent/mr-otcs/releases/latest) and extract it, then set ffmpeg.sh executable:
 ```
 tar -xvzf v1.1.0.tar.gz
 cd mr-otcs-v1.1.0
