@@ -26,3 +26,6 @@ It's a working name because I couldn't come up with anything different. Kohran L
 
 ## The script loses connection to Twitch once a day.
 This is a limitation of Twitch. Because VODs cannot be longer than 48 hours, the stream is forcibly stopped after 48 hours. ffmpeg.sh restarts the ffmpeg process streaming to Twitch when this occurs, so the interruption to your viewers is minimal.
+
+## Why does the schedule example look so bland?
+I intend for it only to demonstrate the usage of the JSON output from the script. Web design is my weakness, so I make its presentation a low priority. 
