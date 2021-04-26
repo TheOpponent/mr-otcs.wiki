@@ -129,12 +129,12 @@ Use `sudo pip3 install pysftp` to install `pysftp`, then modify otcs.py:
 - Add `import pysftp` after the other `import` and `from` statements at the top of the file.
 - Search for this block:
 ```python
-    with open(schedule_json_path,"w+") as schedule_json:
+    with open(SCHEDULE_PATH,"w+") as schedule_json:
         schedule_json.write(json.dumps(schedule_json_out))
 ```
 - Add the following block after it, changing the details for your connection:
 ```python
     with pysftp.Connection('<server address>',username="<username>",password="<password>",private_key="<private key file>") as sftp:
         with sftp.cd("<location on remote server with schedule page>"):
-            sftp.put(schedule_json_path)
+            sftp.put(SCHEDULE_PATH)
 ```
