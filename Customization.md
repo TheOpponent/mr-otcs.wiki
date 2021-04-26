@@ -5,7 +5,7 @@ As of version 1.3.0, otcs.py writes a JSON file to `SCHEDULE_PATH` (by default n
 { type: 'normal', name: 'filename', time: 'timestamp', extra_info: '' }
 ```
 Element 0 contains the currently playing video, the remaining elements are for upcoming videos.
-  - 'type' - Either `"normal"` or `"extra"`. Normal entries contain information on a video file that is scheduled to be played as described below. Extra entries have empty strings for `name` and `time` and can be used to insert comments as separators. Extra lines in the playlist begin with a colon `:` — everything that follows is written as a string to `extra_info`.
+  - `type` - Either `"normal"` or `"extra"`. Normal entries contain information on a video file that is scheduled to be played as described below. Extra entries have empty strings for `name` and `time` and can be used to insert comments as separators. Extra lines in the playlist begin with a colon `:` — everything that follows is written as a string to `extra_info`.
   - `name` - Name of the video file with the extension stripped.
   - `time` - Time of day that the video is scheduled to play. The timestamp is pre-formatted for compatibility with [Day.js](https://day.js.org). 
   - `extra_info` - Metadata written after a valid file name. To add extra info, add a space and colon ` :` after the file name. Everything that follows is inserted as a string in this key. This can be used to add visible comments to a playlist entry or apply formatting. If no extra info is found, this is a blank string.
