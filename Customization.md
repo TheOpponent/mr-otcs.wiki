@@ -1,10 +1,10 @@
 # Schedule page
 As of version 1.3.0, otcs.py writes a JSON file to `SCHEDULE_PATH` (by default named schedule.json), which contains the following keys:
 - `coming_up_next` - An array of JavaScript objects in the format:
-```javascript
-{ type: 'normal', name: 'filename', time: 'timestamp', extra_info: '' }
-```
-Element 0 contains the currently playing video, the remaining elements are for upcoming videos.
+  ```javascript
+  { type: 'normal', name: 'filename', time: 'timestamp', extra_info: '' }
+  ```
+  Element 0 contains the currently playing video, the remaining elements are for upcoming videos.
   - `type` - Either `"normal"` or `"extra"`. Normal entries contain information on a video file that is scheduled to be played as described below. Extra entries have empty strings for `name` and `time` and can be used to insert comments as separators. Extra lines in the playlist begin with a colon `:` — everything that follows is written as a string to `extra_info`.
   - `name` - Name of the video file with the extension stripped.
   - `time` - Time of day that the video is scheduled to play. The timestamp is pre-formatted for compatibility with [Day.js](https://day.js.org). 
