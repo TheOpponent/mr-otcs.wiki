@@ -9,7 +9,7 @@ As of version 1.4.0, otcs.py writes a JSON file to `SCHEDULE_PATH` (by default n
   - `name` - Name of the video file with the extension stripped.
   - `time` - Time of day that the video is scheduled to play. The timestamp is pre-formatted for compatibility with [Day.js](https://day.js.org). 
   - `extra_info` - Metadata written after a valid file name in the playlist. To add extra info, add a space and colon ` :` after the file name, as in `Video File.mp4 :Comment for the schedule`. Everything that follows is inserted as a string in this key. This can be used to add visible comments to a playlist entry or apply formatting. If no extra info is found, this is a blank string.
-- `previous_files` - An array with JavaScript objects in the same format as above, in reverse chronological order.
+- `previous_files` - An array of JavaScript objects in the same format as above, in reverse chronological order. If the script did not output any previous files, this is an empty array.
 - `script_version` - A string containing the version of the Mr. OTCS script.
 
 See [schedule.json](https://github.com/TheOpponent/mr-otcs/blob/master/schedule.json) in this project for a sample file with these fields in use.
