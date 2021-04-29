@@ -10,7 +10,7 @@ This page describes the process of setting up Mr. OTCS on a headless Raspberry P
 - (Recommended) `tmux`: `sudo apt-get install tmux`
 
 # Prerequisites
-Keep in mind that the Raspberry Pi has a limit of 1080p30 for hardware decoding.
+Keep in mind that all models of the Raspberry Pi have a limit of 1080p30 for hardware decoding h.264 files.
 
 SSH access will be used for all commands. To enable SSH, add a blank file named `ssh` to the root of the SD card.
 
@@ -23,7 +23,7 @@ In the "Installing the Packages Needed for FFmpeg" section, add `libomxil-bellag
 
 In the "Compiling FFmpeg on your Raspberry Pi" section, use the Git link for ffmpeg-hls-pts-discontinuity-reclock `https://github.com/jjustman/ffmpeg-hls-pts-discontinuity-reclock.git` instead of the main ffmpeg source, and in the `./configure` step, change `--enable-librtmp` to `--disable-librtmp`. librtmp is [known to be faulty](http://trac.ffmpeg.org/ticket/7547?cversion=1), so disabling it will prevent files from ending prematurely. ffmpeg's own RTMP functions will be used instead. 
 
-To save on compiling time, you can skip the compiling instructions for libraries you won't need based on the videos you'll use for input and remove their flags from the `configure` command. At minimum, the Fraunhofer FDK AAC library is needed for AAC audio. Remember to run `sudo ldconfig` after compiling the modules. The following command will work for only transcoding MP4 video with AAC audio for Twitch:
+To save on compiling time, you can skip the compiling instructions for libraries you won't need based on the videos you'll use for input and remove their flags from the `configure` command. At minimum, the Fraunhofer FDK AAC library is needed for AAC audio. Remember to run `sudo ldconfig` after compiling the modules. The following minimal command will work for only transcoding MP4 video with AAC audio for Twitch:
 ```
 cd ~ && git clone --depth 1 https://github.com/jjustman/ffmpeg-hls-pts-discontinuity-reclock.git \
   && cd ~/ffmpeg-hls-pts-discontinuity-reclock \
@@ -97,12 +97,14 @@ Test the configuration with `sudo /usr/local/nginx/sbin/nginx -t`.
 # Configuring otcs.py
 Get the latest .tar.gz file from the [releases](https://github.com/TheOpponent/mr-otcs/releases/latest) and extract it, then set ffmpeg.sh executable:
 ```
-tar -xvzf v1.2.2.tar.gz
-cd mr-otcs-v1.2.2
+tar -xvzf v1.4.0.tar.gz
+cd mr-otcs-v1.4.0
 chmod +x ffmpeg.sh
 ```
 
-The default values for otcs.py's configuration variables for the media player arguments are set for ffmpeg and nginx transcoding and streaming at 720p30. The script contains explanations for the configuration variables, but if you need to change the stream properties:
+As of version 1.4.0, configuration is done in INI files. config.ini is the default file, but there is support for multiple configuration files by passing it to otcs.py as the first command line argument: `python3 otcs.py alt_config.ini`. This can be used, for example, to provide different encoding profiles or playlists using the same collection of videos using different paths for the `MEDIA_PLAYLIST` and `PLAY_INDEX_FILE` options. config_default.ini is provided as a reference.
+
+The default values in config.ini for the media player arguments are set for ffmpeg and nginx transcoding and streaming at 720p30. The file contains explanations for the configuration variables, but if you need to change the stream properties:
 
 In the default `MEDIA_PLAYER_AFTER_ARGUMENTS` value, change the numbers in `scale=1280x720,fps=30`, `-b:v 4000k`, and `-b:a 192k` to suit your stream's needs. If you changed the FPS, change the number after `-g` to twice the new FPS.
 
@@ -112,7 +114,7 @@ The ffmpeg.sh file in the repository contains a simple loop to run the ffmpeg in
 Set `FFMPEG_OUTPUT` in line 3 to the RTMP endpoint (e.g. [Twitch](https://stream.twitch.tv/ingests/)). If you wish, you can change the destination of the log in line 15 from `ffmpeg_error.log` to any other filename.
 
 # Running Mr. OTCS
-Two shells are needed to run Mr. OTCS, one running the Python script and another running ffmpeg.sh. I recommend `tmux`, a replacement for `screen` that is more stable: `sudo apt-get install tmux`. `tmux` will continue running after disconnecting from the Raspberry Pi.
+A typical way to run Mr. OTCS is to use two shells, one running the Python script and another running ffmpeg.sh. For a headless Linux machine like the Raspberry Pi, I recommend `tmux`, a replacement for `screen` that is more stable: `sudo apt-get install tmux`. `tmux` will continue running after disconnecting from the Raspberry Pi.
 
 Run `tmux` to get a new shell. In this shell, run `./ffmpeg.sh` to start nginx and the ffmpeg process to stream to RTMP. It will wait until it receives encoded video in the local RTMP server. 
 
