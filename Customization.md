@@ -17,3 +17,6 @@ See [schedule.json](https://github.com/TheOpponent/mr-otcs/blob/master/schedule.
 The included [template.html](https://github.com/TheOpponent/mr-otcs/blob/master/template.html) file parses this JSON file in the same directory and uses the `extra_info` this way:
 - For `normal` entries, an entry is written with the timestamp in one line and the `name` in the following line in bold. `extra_info`, if any, is written after the `name` in italics.
 - For `extra` entries, the `extra_info` is written in italics with a horizontal rule `<hr>` before and after.
+
+# Alternate video names
+By default, otcs.py uses the filename (including subdirectories) of video files for the schedule writing process. To overcome file name and length limitations, the file alt_names.json is provided in version 1.5.0 to replace an exact filename with any other string. If a filename has a matching key in alt_names.json, its value will replace the filename in the schedule. Values must be strings. Refer to [alt_names.json](https://github.com/TheOpponent/mr-otcs/blob/master/alt_names.json) in this repository for examples.
