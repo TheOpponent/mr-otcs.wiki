@@ -1,4 +1,4 @@
-This page describes the process of setting up Mr. OTCS on a headless Raspberry Pi running Raspberry Pi OS Lite. This guide is tested with Raspberry Pi 4B; earlier models should work but may struggle with higher video resolutions. 
+This page describes the process of setting up Mr. OTCS on a headless Raspberry Pi running Raspberry Pi OS Lite. This guide is tested with Raspberry Pi 3 and 4B; earlier models should work but may struggle with higher video resolutions. 
 
 # Requirements
 - Adequate cooling for the Raspberry Pi—in my experience, encoding even a 480p30 stream on Raspberry Pi 4B generates a lot of heat and causes throttling without a cooling fan
