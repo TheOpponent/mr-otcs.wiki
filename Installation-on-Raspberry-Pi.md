@@ -2,7 +2,7 @@ This page describes the process of setting up Mr. OTCS on a headless Raspberry P
 
 # Requirements
 - Adequate cooling for the Raspberry Pi—in my experience, encoding even a 480p30 stream on Raspberry Pi 4B generates a lot of heat and causes throttling without a cooling fan
-- Raspberry Pi OS Lite
+- Raspberry Pi OS Lite 32-bit
 - nginx compiled with the RTMP module
 - [ffmpeg-hls-pts-discontinuity-reclock](https://github.com/jjustman/ffmpeg-hls-pts-discontinuity-reclock), a fork of ffmpeg with support for repairing HLS discontinuities
 - Python 3.7 or later (pre-installed)
@@ -15,6 +15,8 @@ Keep in mind that all models of the Raspberry Pi have a limit of 1080p30 for har
 SSH access will be used for all commands. To enable SSH, add a blank file named `ssh` to the root of the SD card.
 
 Raspberry Pi OS Lite uses a small `gpu_mem` value by default, so set `gpu_mem=256` in config.txt in the root of the SD card.
+
+It is recommended that you update system software with `sudo apt-get update && sudo apt-get upgrade` before proceeding.
 
 # Compiling ffmpeg
 Follow [this guide](https://pimylifeup.com/compiling-ffmpeg-raspberry-pi/) to compile ffmpeg, but also do the following:
