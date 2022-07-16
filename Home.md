@@ -6,9 +6,9 @@ Welcome to the Mr. OTCS wiki!
 
 # FAQ
 ## Why Mr. OTCS?
-This script was created to run the [Old Timey Computer Show](https://www.twitch.tv/oldtimeycomputershow), a 24/7 curated showcase of video tapes and films on computers and video games from the 20th century, including history, promotional material, competitions, tutorials, computer art, and other ephemera. It now serves as a demo for Mr. OTCS, which is running on a Raspberry Pi 4 with 4 GB RAM. As of April 2021, its playlist is 7,795 lines long.
+This script was created to run the [Old Timey Computer Show](https://www.twitch.tv/oldtimeycomputershow), a 24/7 curated showcase of video tapes and films on computers and video games from the 20th century, including history, promotional material, competitions, tutorials, computer art, and other ephemera. It now serves as a demo for Mr. OTCS, which is running on a Raspberry Pi 4 with 4 GB RAM. As of January 2022, its playlist is 15,083 lines long.
 
-The Old Timey Computer Show runs a schedule I chart by hand to run over 100 days before looping. The previous setup consisted of the following:
+The Old Timey Computer Show runs a schedule I chart by hand to run over 250 days before looping. The previous setup consisted of the following:
 - [Atomic Pi](https://www.amazon.com/Atomic-Pi-High-Speed-Peripheral/dp/B07N298F2B), a x86-based single-board computer that can run OBS, albeit barely within its capabilities
 - [mpv](https://mpv.io), a media player with playlist functionality that better suits a continuously running stream than other players like VLC
 - An extremely long M3U playlist with thousands of files
