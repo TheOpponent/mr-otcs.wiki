@@ -1,8 +1,9 @@
 Welcome to the Mr. OTCS wiki!
 
 # Getting started
-- [[Installation on Raspberry Pi]], using ffmpeg and nginx
-- [[Installation on Windows]], using VLC (no streaming)
+- [[Installation]] on Linux and Raspberry Pi, using ffmpeg and nginx
+- [[Migrating from 1.x]]
+- [[Customization]]
 
 # FAQ
 ## Why Mr. OTCS?
@@ -23,9 +24,6 @@ In April 2021, I finally decided to combine all the knowledge I gathered over th
 
 ## No, I mean, why the name Mr. OTCS?
 It's a working name because I couldn't come up with anything different up to when I released it. Kohran Li would name her creations as Mr. {function name} so I just used that scheme.
-
-## The script loses connection to Twitch once a day.
-This is a limitation of Twitch. Because VODs cannot be longer than 48 hours, the stream is forcibly stopped after 48 hours. ffmpeg.sh restarts the ffmpeg process streaming to Twitch when this occurs, so the interruption to your viewers is minimal.
 
 ## Why does the schedule example look so bland?
 I intend for it only to demonstrate the usage of the JSON output from the script. Web design is my weakness, so I make its presentation a low priority. 
