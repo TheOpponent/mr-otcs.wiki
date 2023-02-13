@@ -1,4 +1,4 @@
-_These instructions are for Mr. OTCS version 2.0. For instructions on older versions, see [Installation on Raspberry Pi (1.x)](https://github.com/TheOpponent/mr-otcs/wiki/Installation-on-Raspberry-Pi-(1.x))._
+_These instructions are for Mr. OTCS version 2.0. For instructions on older versions, see [[Installation on Raspberry Pi (1.x)]]._
 
 Mr. OTCS has been tested in Debian Linux, including Raspberry Pi 4B running Raspberry Pi OS Lite Bullseye and Windows 10 via WSL2 running Debian Bullseye.
 
@@ -23,7 +23,7 @@ Keep in mind that all models of the Raspberry Pi have a limit of 1080p30 for har
 
 # Installation
 1. Update system: `sudo apt update && sudo apt upgrade`
-2. Install Python dependencies: `sudo apt install fabric python3-pebble python3-psutil`
+2. Install `python3-venv` package: `sudo apt install python3-venv`
 3. Install nginx and the RTMP module: `sudo apt install nginx libnginx-mod-rtmp`
 4. Run nginx service on startup: `sudo systemctl enable nginx`
 5. Update the default nginx.conf file to include an `rtmp` directive. In `/etc/nginx/nginx.conf`, add the following to the bottom of the file:
@@ -90,12 +90,21 @@ cd ~ && git clone --depth 1 https://github.com/jjustman/ffmpeg-hls-pts-discontin
  && sudo make install
 ```
 
-7. Get the latest .tar.gz file from the [releases](https://github.com/TheOpponent/mr-otcs/releases/latest) and extract it. 
-8. Place video files into a single directory. This will be your `BASE_PATH`.
-9. Open config.ini and edit for your environment, ensuring that `BASE_PATH` and `STREAM_URL` are changed from their defaults.
+7. Get the latest .tar.gz file from the [releases](https://github.com/TheOpponent/mr-otcs/releases/latest), extract it, and change directory into it. 
+8. Create a Python venv: `python3 -m venv .venv && source .venv/bin/activate`
+9. Update `pip` and install Python dependencies: `pip install --upgrade pip && pip install -r requirements.txt`
+10. Place video files and subdirectories into a single directory. This will be your `BASE_PATH`.
+11. Open config.ini and edit for your environment, ensuring that `BASE_PATH` and `STREAM_URL` are changed from their defaults.
     - For Twitch streaming, the ideal `STREAM_URL` can be obtained from https://stream.twitch.tv/ingests/.
     - For non-Raspberry Pi platforms, the `MEDIA_PLAYER_ARGUMENTS` will need to be edited to change the codec from `-c:v h264_v4l2m2m` to `-c:v h264`.
-10. Open a `tmux` session to allow it to continue after disconnecting from the terminal: `tmux`
-11. Start Mr. OTCS in the `tmux` session: `python3 main.py`
+12. Open playlist.txt and replace the contents with the video file names you wish to broadcast in order. Include subdirectories where applicable. The comments include instructions on inputting additional entry types.
+
+# Running Mr. OTCS
+1. Open a `tmux` session to allow it to continue after disconnecting from the terminal: `tmux`
+2. In the `tmux` session, ensure you're in the Mr. OTCS directory, and activate the venv: `source .venv/bin/activate`
+3. Start Mr. OTCS: `python3 main.py`
     - Alternate config files, which may contain different stream URLs or video libraries, can be specified as the first command line argument: `python3 main.py alt_config.ini`
-12. Press **Ctrl-B**, then **D** to disconnect from the `tmux` session. Run `tmux attach` to connect to it.
+4. Press **Ctrl-B**, then **D** to disconnect from the `tmux` session. Run `tmux attach` to connect to it.
+
+
+See [[Customization]] for further instructions on personalizing your installation.
