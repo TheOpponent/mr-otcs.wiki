@@ -23,7 +23,7 @@ Keep in mind that all models of the Raspberry Pi have a limit of 1080p30 for har
 
 # Installation
 1. Update system: `sudo apt update && sudo apt upgrade`
-2. Install Python dependencies: `sudo apt install python3-fabric python3-pebble python3-psutil`
+2. Install Python dependencies: `sudo apt install python3-paramiko python3-pebble python3-psutil`
 3. Install nginx and the RTMP module: `sudo apt install nginx libnginx-mod-rtmp`
 4. Run nginx service on startup: `sudo systemctl enable nginx`
 5. Update the default nginx.conf file to include an `rtmp` directive. In `/etc/nginx/nginx.conf`, add the following to the bottom of the file:
