@@ -23,10 +23,9 @@ Keep in mind that all models of the Raspberry Pi have a limit of 1080p30 for har
 
 # Installation
 1. Update system: `sudo apt update && sudo apt upgrade`
-2. Install `python3-venv` package: `sudo apt install python3-venv`
-3. Install nginx and the RTMP module: `sudo apt install nginx libnginx-mod-rtmp`
-4. Run nginx service on startup: `sudo systemctl enable nginx`
-5. Update the default nginx.conf file to include an `rtmp` directive. In `/etc/nginx/nginx.conf`, add the following to the bottom of the file:
+2. Install `python3-venv`, `libmediainfo0v5` package, and nginx and the RTMP module: `sudo apt install python3-venv libmediainfo0v5 nginx libnginx-mod-rtmp`
+3. Run nginx service on startup: `sudo systemctl enable nginx`
+4. Update the default nginx.conf file to include an `rtmp` directive. In `/etc/nginx/nginx.conf`, add the following to the bottom of the file:
 ```nginx
 rtmp {
    server {
@@ -45,26 +44,7 @@ rtmp {
    }
 }
 ```
-6. Clone ffmpeg-hls-pts-discontinuity-reclock and compile. As it will be used only for delivering the encoded video to an RTMP server, no additional libraries will be needed.
-
-   For Debian:
-```sh
-cd ~ && git clone --depth 1 https://github.com/jjustman/ffmpeg-hls-pts-discontinuity-reclock.git \
- && cd ~/ffmpeg-hls-pts-discontinuity-reclock \
- && ./configure \
-   --extra-cflags=-I/usr/local/include \
-   --extra-ldflags=-L/usr/local/lib \
-   --extra-libs='-lpthread -lm -latomic' \
-   --enable-gpl \
-   --disable-librtmp \
-   --enable-nonfree \
-   --target-os=linux \
-   --enable-pthreads \
-   --enable-hardcoded-tables \
-   --disable-doc \
- && make -j$(nproc) \
- && sudo make install
-```
+5. Clone ffmpeg-hls-pts-discontinuity-reclock and compile. As it will be used only for delivering the encoded video to an RTMP server, no additional libraries will be needed.
 
    For Raspberry Pi:
 ```sh
@@ -90,14 +70,33 @@ cd ~ && git clone --depth 1 https://github.com/jjustman/ffmpeg-hls-pts-discontin
  && sudo make install
 ```
 
-7. Get the latest .tar.gz file from the [releases](https://github.com/TheOpponent/mr-otcs/releases/latest), extract it, and change directory into it. 
-8. Create a Python venv: `python3 -m venv .venv && source .venv/bin/activate`
-9. Update `pip` and install Python dependencies: `pip install --upgrade pip && pip install -r requirements.txt`
-10. Place video files and subdirectories into a single directory. This will be your `BASE_PATH`.
-11. Open config.ini and edit for your environment, ensuring that `BASE_PATH` and `STREAM_URL` are changed from their defaults.
+   For non-Raspberry Pi Debian:
+```sh
+cd ~ && git clone --depth 1 https://github.com/jjustman/ffmpeg-hls-pts-discontinuity-reclock.git \
+ && cd ~/ffmpeg-hls-pts-discontinuity-reclock \
+ && ./configure \
+   --extra-cflags=-I/usr/local/include \
+   --extra-ldflags=-L/usr/local/lib \
+   --extra-libs='-lpthread -lm -latomic' \
+   --enable-gpl \
+   --disable-librtmp \
+   --enable-nonfree \
+   --target-os=linux \
+   --enable-pthreads \
+   --enable-hardcoded-tables \
+   --disable-doc \
+ && make -j$(nproc) \
+ && sudo make install
+```
+
+6. Get the latest .tar.gz file from the [releases](https://github.com/TheOpponent/mr-otcs/releases/latest), extract it, and change directory into it. 
+7. Create a Python venv: `python3 -m venv .venv && source .venv/bin/activate`
+8. Update `pip` and install Python dependencies: `pip install --upgrade pip && pip install -r requirements.txt`
+9. Place video files and subdirectories into a single directory. This will be your `BASE_PATH`.
+10. Open config.ini and edit for your environment, ensuring that `BASE_PATH` and `STREAM_URL` are changed from their defaults.
     - For Twitch streaming, the ideal `STREAM_URL` can be obtained from https://stream.twitch.tv/ingests/.
     - For non-Raspberry Pi platforms, the `MEDIA_PLAYER_ARGUMENTS` will need to be edited to change the codec from `-c:v h264_v4l2m2m` to `-c:v h264`.
-12. Open playlist.txt and replace the contents with the video file names you wish to broadcast in order. Include subdirectories where applicable. The comments include instructions on inputting additional entry types.
+11. Open playlist.txt and replace the contents with the video file names you wish to broadcast in order. Include subdirectories where applicable. The comments include instructions on inputting additional entry types.
 
 # Running Mr. OTCS
 1. Open a `tmux` session to allow it to continue after disconnecting from the terminal: `tmux`
