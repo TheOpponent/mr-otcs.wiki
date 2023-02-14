@@ -6,6 +6,7 @@ Mr. OTCS has been tested in Debian Linux, including Raspberry Pi 4B running Rasp
 - Python 3.7 or newer (pre-installed)
 - (Recommended) `tmux`: `sudo apt install tmux`
 - nginx and the ngnix RTMP module
+- MediaInfo
 - ffmpeg
 - [ffmpeg-hls-pts-discontinuity-reclock](https://github.com/jjustman/ffmpeg-hls-pts-discontinuity-reclock), a fork of ffmpeg with support for repairing HLS discontinuities
   - This fork and the packaged ffmpeg will be used simultaneously.
