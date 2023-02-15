@@ -106,7 +106,7 @@ cd ~ && git clone --depth 1 https://github.com/jjustman/ffmpeg-hls-pts-discontin
 2. In the `tmux` session, ensure you're in the Mr. OTCS directory, and activate the venv: `source .venv/bin/activate`
 3. Start Mr. OTCS: `python3 main.py`
     - Alternate config files, which may contain different stream URLs or video libraries, can be specified as the first command line argument: `python3 main.py alt_config.ini`
-4. Press **Ctrl-B**, then **D** to disconnect from the `tmux` session. Run `tmux attach` to connect to it.
+4. Press **Ctrl-B**, then **D** to disconnect from the `tmux` session. Run `tmux attach` to connect to it. Refer to the [tmux repository](https://github.com/tmux/tmux/wiki) for more information.
 
 
 See [[Customization]] for further instructions on personalizing your installation.
