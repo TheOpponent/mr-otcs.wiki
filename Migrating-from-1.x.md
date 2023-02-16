@@ -35,7 +35,7 @@ The installation page includes instructions to satisfy these dependencies.
 
 # JSON Schedule
 New keys are available that provide more information about the stream:
-- `"stream_start_time"`, the time Mr. OTCS started as a Day.js-compatible string. This can be used to calculate how long the stream has been running.
+- `"program_start_time"`, the time Mr. OTCS started as a Day.js-compatible string. This can be used to calculate how long the stream has been running, not including restarts.
 - `"video_start_time"`, the time the current video started.
 
 The objects in the `"coming_up_next"` array contains new keys:
