@@ -33,6 +33,35 @@ The installation page includes instructions to satisfy these dependencies.
 - The `[SFTP]` section has been renamed to `[SSH]`, as pysftp is no longer supported. Fabric is used instead for high-level SSH operations to transfer the completed JSON schedule file to a remote location.
 - A new option, `VERBOSE` in `[Misc]`, allows for more messages to be written to stdout.
 
+## Summary of Changes
+### `[Paths]`
+Option | Change
+-------|--------
+`MEDIA_PLAYER_PATH` | New default is `/usr/bin/ffmpeg`.
+New: `RTMP_STREAMER_PATH` | Default is `/usr/local/bin/ffmpeg`, the former default for `MEDIA_PLAYER_PATH`.
+`FFPROBE_PATH` | No longer used; can be deleted.
+
+### `[VideoOptions]`
+Option | Change
+-------|--------
+New: `STREAM_URL` | Copy your old stream URL from `FFMPEG_OUTPUT` in ffmpeg.sh.
+New: `CHECK_URL` | Default is `https://google.com`.
+New: `CHECK_INTERVAL` | Default is 60.
+`MEDIA_PLAYER_BEFORE_ARGUMENTS` | No longer used; see `MEDIA_PLAYER_ARGUMENTS`.
+`MEDIA_PLAYER_AFTER_ARGUMENTS` | No longer used; see `MEDIA_PLAYER_ARGUMENTS`.
+New: `MEDIA_PLAYER_ARGUMENTS` | Combine `MEDIA_PLAYER_BEFORE_ARGUMENTS`, the keyword `"{file}"` (with quotes), and `MEDIA_PLAYER_AFTER_ARGUMENTS`, in that order. The old options can be deleted.
+New: `RTMP_ARGUMENTS` | If you changed the ffmpeg command line in ffmpeg.sh, copy it here.
+New: `STREAM_TIME_BEFORE_RESTART`, `STREAM_RESTART_WAIT` | After the stream runs for the amount in minutes in `STREAM_TIME_BEFORE_RESTART`, the stream stops, waits for the amount in seconds in `STREAM_RESTART_WAIT`, and restarts. Defaults are 2879, or 48 hours minus 1 minute; and 10 seconds respectively.
+New: `STREAM_RESTART_MINIMUM_TIME` | The stream is guaranteed to run this many minutes and will ignore `%RESTART` and `%INSTANT_RESTART` commands in the playlist if it has been running for less than this amount. Default is 30 minutes.
+New: `STREAM_RESTART_BEFORE_VIDEO`, `STREAM_RESTART_AFTER_VIDEO` | These videos in `BASE_PATH`, if defined, play before and after the stream restarts due to `STREAM_TIME_BEFORE_RESTART` expiring or `%RESTART` command in the playlist. Default is blank.
+
+### `[SFTP]`
+Rename this section to `[SSH]`.
+
+### `[Misc]`
+Option | Change
+-------|-------
+New: `VERBOSE` | Controls the amount of information printed to stdout. Choose one of the following: `fatal`, `error`, `warn`, `play`, `notice`, `info` (default), `verbose`, `verbose2`
 # JSON Schedule
 New keys are available that provide more information about the stream:
 - `"program_start_time"`, the time Mr. OTCS started as a Day.js-compatible string. This can be used to calculate how long the stream has been running, not including restarts.
@@ -43,3 +72,7 @@ The objects in the `"coming_up_next"` array contains new keys:
 - `"length"`: The length of this video in seconds.
 
 For `"extra"` entries, both of these will be 0.
+
+
+***
+Continue to [[Installation]].
