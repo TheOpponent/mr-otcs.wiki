@@ -101,6 +101,16 @@ cd ~ && git clone --depth 1 https://github.com/jjustman/ffmpeg-hls-pts-discontin
     - For non-Raspberry Pi platforms, the `MEDIA_PLAYER_ARGUMENTS` will need to be edited to change the codec from `-c:v h264_v4l2m2m` to `-c:v h264`.
 11. Open playlist.txt and replace the contents with the video file names you wish to broadcast in order. Include subdirectories where applicable. The comments include instructions on inputting additional entry types.
 
+# Writing the Playlist
+There are three types of entries that can be written in the playlist text file.
+- **Normal** entries, which are simply video file names. All videos must be located in the `BASE_PATH`. Subdirectories must be included as well, such as "Subdirectory/Video file.mp4"
+    - Comments can be attached to normal entries. Add a space and a colon after the file name: "Video file.mp4 :Comment". Everything after the colon will be included in the schedule JSON file in a key named `extra_info`, to be processed by the webpage in any way you see fit. This can include notes about the video or data on how to render this entry in the browser.
+- **Extra** entries, which are comments by themselves that will be included in the schedule JSON file. These start with a colon `:` and are otherwise the same as comments in normal entries, except without a video associated with them. Uses for this include delineating blocks of programming or sending time-based messages in the schedule page.
+- **Command** entries, which control the stream directly. These start with a percent sign `%`. These are the currently supported commands:
+    - `%RESTART`, which forces the stream to restart. If the `STREAM_RESTART_BEFORE_VIDEO` or `STREAM_RESTART_AFTER_VIDEO` options are set, they will be played.
+    - `%INSTANT_RESTART`, which forces the stream to restart but ignores `STREAM_RESTART_BEFORE_VIDEO` and `STREAM_RESTART_AFTER_VIDEO`. This can be used to define custom bumpers.
+- Comment lines starting with `#`, `;`, or `//` will be ignored. Blank lines will also be ignored.
+
 # Running Mr. OTCS
 1. Open a `tmux` session to allow it to continue after disconnecting from the terminal: `tmux`
 2. In the `tmux` session, ensure you're in the Mr. OTCS directory, and activate the venv: `source .venv/bin/activate`
