@@ -91,13 +91,12 @@ cd ~ && git clone --depth 1 https://github.com/jjustman/ffmpeg-hls-pts-discontin
 ```
 
 6. Get the latest .tar.gz file from the [releases](https://github.com/TheOpponent/mr-otcs/releases/latest), extract it, and change directory into it.
-    - **Caution:** If you are upgrading an older installation, take care not to overwrite your config.ini. 
 7. Create a Python venv: `python3 -m venv .venv && source .venv/bin/activate`
 8. Update `pip` and install Python dependencies with one of these methods: 
     - From apt (recommended): `sudo apt install fabric python3-pebble python3-psutil python3-pymediainfo python3-requests`
     - From pip: `pip install --upgrade pip && pip install -r requirements.txt`
 9. Place video files and subdirectories into a single directory. This will be your `BASE_PATH`.
-10. Open config.ini and edit for your environment, ensuring that `BASE_PATH` and `STREAM_URL` are changed from their defaults.
+10. Create a copy of **config_default.ini** and name it **config.ini**. Edit for your environment, ensuring that `BASE_PATH` and `STREAM_URL` are changed from their defaults.
     - For Twitch streaming, the ideal `STREAM_URL` can be obtained from https://stream.twitch.tv/ingests/.
     - For non-Raspberry Pi platforms, the `MEDIA_PLAYER_ARGUMENTS` will need to be edited to change the codec from `-c:v h264_v4l2m2m` to `-c:v h264`.
 11. Open playlist.txt and replace the contents with the video file names you wish to broadcast in order. Include subdirectories where applicable. The comments include instructions on inputting additional entry types.
