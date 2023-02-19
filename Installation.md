@@ -90,7 +90,8 @@ cd ~ && git clone --depth 1 https://github.com/jjustman/ffmpeg-hls-pts-discontin
  && sudo make install
 ```
 
-6. Get the latest .tar.gz file from the [releases](https://github.com/TheOpponent/mr-otcs/releases/latest), extract it, and change directory into it. 
+6. Get the latest .tar.gz file from the [releases](https://github.com/TheOpponent/mr-otcs/releases/latest), extract it, and change directory into it.
+    - **Caution:** If you are upgrading an older installation, take care not to overwrite your config.ini. 
 7. Create a Python venv: `python3 -m venv .venv && source .venv/bin/activate`
 8. Update `pip` and install Python dependencies with one of these methods: 
     - From apt (recommended): `sudo apt install fabric python3-pebble python3-psutil python3-pymediainfo python3-requests`
