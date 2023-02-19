@@ -63,7 +63,7 @@ Option | Change
 -------|-------
 New: `VERBOSE` | Controls the amount of information printed to stdout. Choose one of the following: `fatal`, `error`, `warn`, `play`, `notice`, `info` (default), `verbose`, `verbose2`
 # JSON Schedule
-New keys are available that provide more information about the stream:
+New keys are available that provide more information about the stream. You can update your webpage to use these keys:
 - `"program_start_time"`, the time Mr. OTCS started as a Day.js-compatible string. This can be used to calculate how long the stream has been running, not including restarts.
 - `"video_start_time"`, the time the current video started.
 
@@ -73,6 +73,7 @@ The objects in the `"coming_up_next"` array contains new keys:
 
 For `"extra"` entries, both of these will be 0.
 
+The older keys are unchanged, so you can continue using your current webpage without any changes.
 
 ***
 Continue to [[Installation]].
