@@ -10,7 +10,7 @@ Mr. OTCS has been tested in Debian Linux, including Raspberry Pi 3B running Rasp
 - ffmpeg
 - [ffmpeg-hls-pts-discontinuity-reclock](https://github.com/jjustman/ffmpeg-hls-pts-discontinuity-reclock), a fork of ffmpeg with support for repairing HLS discontinuities
   - This fork and the packaged ffmpeg will be used simultaneously.
-  - This fork was created in 2019 and has not been updated since. As of this writing, mainline ffmpeg does not support the discontinuity reclock features of this fork. In the future, it may become incompatible with mainline ffmpeg.
+  - This fork was created in 2019 and has not been updated since. As of this writing, mainline ffmpeg does not support the discontinuity reclock features of this fork. In the future, it may become incompatible with mainline ffmpeg or fail to compile on newer platforms.
 
 ## Raspberry Pi Requirements
 - 32-bit Raspberry Pi OS Lite (64-bit is not tested)
