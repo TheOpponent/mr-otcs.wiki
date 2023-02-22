@@ -1,5 +1,5 @@
 # Schedule page
-As of version 1.4.0, otcs.py writes a JSON file to `SCHEDULE_PATH` (by default named schedule.json), which contains the following keys:
+As of version 1.4.0, Mr. OTCS writes a JSON file to `SCHEDULE_PATH` (by default named schedule.json), which contains the following keys:
 - `coming_up_next` - An array of JavaScript objects in the format:
   ```javascript
   { "type": "normal", "name": "filename", "time": "timestamp", "extra_info": "" }
@@ -23,4 +23,4 @@ The included [template.html](https://github.com/TheOpponent/mr-otcs/blob/master/
 - For `extra` entries, the `extra_info` is written in italics with a horizontal rule `<hr>` before and after.
 
 # Alternate video names
-By default, otcs.py uses the filename (including subdirectories) of video files for the schedule writing process. To overcome file name and length limitations, the file alt_names.json is provided in version 1.5.0 to replace an exact filename with any other string. If a filename has a matching key in alt_names.json, its value will replace the filename in the schedule. Values must be strings. Refer to [alt_names.json](https://github.com/TheOpponent/mr-otcs/blob/master/alt_names.json) in this repository for examples.
+By default, Mr. OTCS uses the filename (including subdirectories) of video files with the extension removed for the schedule writing process. To overcome filename and length limitations, a JSON file can be specified in `ALT_NAMES_JSON_PATH`. If a filename without extension has a matching key in this file, its value will replace the filename in the schedule. Values must be strings. Refer to [alt_names_examples.json](https://github.com/TheOpponent/mr-otcs/blob/master/alt_names_examples.json) in this repository for examples.
