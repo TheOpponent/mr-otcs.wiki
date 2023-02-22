@@ -1,6 +1,6 @@
 _These instructions are for Mr. OTCS version 2.0. For instructions on older versions, see [[Installation on Raspberry Pi (1.x)]]._
 
-Mr. OTCS has been tested in Debian Linux, including Raspberry Pi 4B running Raspberry Pi OS Lite Bullseye and Windows 10 via WSL2 running Debian Bullseye.
+Mr. OTCS has been tested in Debian Linux, including Raspberry Pi 3B running Raspberry Pi OS Lite Buster, Raspberry Pi 4B running Raspberry Pi OS Lite Bullseye, and Windows 10 via WSL2 running Debian Bullseye.
 
 # Requirements
 - Python 3.7 or newer (pre-installed)
