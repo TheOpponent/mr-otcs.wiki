@@ -100,7 +100,7 @@ cd ~ && git clone --depth 1 https://github.com/jjustman/ffmpeg-hls-pts-discontin
     - For Twitch streaming, the ideal `STREAM_URL` can be obtained from https://stream.twitch.tv/ingests/.
     - For non-Raspberry Pi platforms, the `MEDIA_PLAYER_ARGUMENTS` will need to be edited to change the codec from `-c:v h264_v4l2m2m` to `-c:v h264`.
     - (Advanced) You can set the environment variable `MR_OTCS_CONFIG_INI` to change the location of the default config file.
-11. Open playlist.txt and replace the contents with the video file names you wish to broadcast in order. Include subdirectories where applicable. The comments include instructions on inputting additional entry types.
+11. Create a text file named **playlist.txt** and insert video file names you wish to broadcast in order. Include subdirectories where applicable. **[playlist_example.txt](https://github.com/TheOpponent/mr-otcs/blob/master/playlist_example.txt) includes instructions on inputting additional entry types.
 
 # Writing the Playlist
 There are three types of entries that can be written in the playlist text file.
