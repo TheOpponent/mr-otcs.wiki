@@ -21,7 +21,7 @@ Mr. OTCS now uses the following libraries, which can be installed from your pack
 The installation page includes instructions to satisfy these dependencies.
 
 # config.ini
-Refer to **config_default.ini** for full documentation on each option.
+Refer to **[config_default.ini](https://github.com/TheOpponent/mr-otcs/blob/master/config_default.ini)** for full documentation on each option.
 
 - Two different versions of ffmpeg are used simultaneously: the packaged version from apt, and ffmpeg-hls-pts-discontinuity-reclock, for encoding and RTMP streaming respectively.
     - The original `MEDIA_PLAYER_PATH` option in `[Paths]` must be changed to `/usr/bin/ffmpeg` to use the packaged version. 
