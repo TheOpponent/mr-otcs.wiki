@@ -100,7 +100,7 @@ cd ~ && git clone --depth 1 https://github.com/jjustman/ffmpeg-hls-pts-discontin
     - For Twitch streaming, the ideal `STREAM_URL` can be obtained from https://stream.twitch.tv/ingests/.
     - For non-Raspberry Pi platforms, the `MEDIA_PLAYER_ARGUMENTS` will need to be edited to change the codec from `-c:v h264_v4l2m2m` to `-c:v h264`.
     - (Advanced) You can set the environment variable `MR_OTCS_CONFIG_INI` to change the location of the default config file.
-11. Create a text file named **playlist.txt** and insert video file names you wish to broadcast in order. Include subdirectories where applicable. **[playlist_example.txt](https://github.com/TheOpponent/mr-otcs/blob/master/playlist_example.txt) includes instructions on inputting additional entry types.
+11. Create a text file named **playlist.txt** and insert video file names you wish to broadcast in order. Include subdirectories where applicable.
 
 # Writing the Playlist
 There are three types of entries that can be written in the playlist text file.
@@ -111,6 +111,8 @@ There are three types of entries that can be written in the playlist text file.
     - `%RESTART`, which forces the stream to restart. If the `STREAM_RESTART_BEFORE_VIDEO` or `STREAM_RESTART_AFTER_VIDEO` options are set, they will be played.
     - `%INSTANT_RESTART`, which forces the stream to restart but ignores `STREAM_RESTART_BEFORE_VIDEO` and `STREAM_RESTART_AFTER_VIDEO`. This can be used to define custom bumpers.
 - Comment lines starting with `#`, `;`, or `//` will be ignored. Blank lines will also be ignored.
+
+ **[playlist_example.txt](https://github.com/TheOpponent/mr-otcs/blob/master/playlist_example.txt)** includes these instructions on inputting additional entry types. 
 
 # Running Mr. OTCS
 1. Open a `tmux` session to allow it to continue after disconnecting from the terminal: `tmux`
