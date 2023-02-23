@@ -115,6 +115,8 @@ There are three types of entries that can be written in the playlist text file.
  **[playlist_example.txt](https://github.com/TheOpponent/mr-otcs/blob/master/playlist_example.txt)** includes these instructions on inputting additional entry types. 
 
 # Running Mr. OTCS
+While the expected usage of Mr. OTCS is on a headless Raspberry Pi with SSH access, these instructions can be used for any Linux environment.
+
 1. Open a `tmux` session to allow it to continue after disconnecting from the terminal: `tmux`
 2. In the `tmux` session, ensure you're in the Mr. OTCS directory, and activate the venv: `source .venv/bin/activate`
 3. Start Mr. OTCS: `python3 main.py`
