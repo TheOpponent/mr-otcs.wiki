@@ -114,6 +114,8 @@ There are three types of entries that can be written in the playlist text file.
 
  **[playlist_example.txt](https://github.com/TheOpponent/mr-otcs/blob/master/playlist_example.txt)** includes these instructions on inputting additional entry types. 
 
+See [[Customization]] for further instructions on personalizing your installation, including how to substitute video file names with any other name in the JSON schedule file.
+
 # Running Mr. OTCS
 While the expected usage of Mr. OTCS is on a headless Raspberry Pi with SSH access, these instructions can be used for any Linux environment.
 
@@ -122,6 +124,3 @@ While the expected usage of Mr. OTCS is on a headless Raspberry Pi with SSH acce
 3. Start Mr. OTCS: `python3 main.py`
     - Alternate config files, which may contain different stream URLs or video libraries, can be specified as the first command line argument: `python3 main.py alt_config.ini`
 4. Press **Ctrl-B**, then **D** to disconnect from the `tmux` session. Run `tmux attach` to connect to it. Refer to the [tmux repository](https://github.com/tmux/tmux/wiki) for more information.
-
-
-See [[Customization]] for further instructions on personalizing your installation, including how to substitute video file names with any other name in the JSON schedule file.
