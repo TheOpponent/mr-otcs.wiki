@@ -3,7 +3,7 @@ _These instructions are for Mr. OTCS version 2.0. For instructions on older vers
 Mr. OTCS has been tested in Debian Linux, including Raspberry Pi 3B running Raspberry Pi OS Lite Buster, Raspberry Pi 4B running Raspberry Pi OS Lite Bullseye, and Windows 10 via WSL2 running Debian Bullseye.
 
 # Requirements
-- Python 3.9 or newer (pre-installed)
+- Python 3.7 or newer (pre-installed on most Linux distributions)
 - (Recommended) `tmux`: `sudo apt install tmux`
 - nginx and the ngnix RTMP module
 - MediaInfo
@@ -124,4 +124,4 @@ While the expected usage of Mr. OTCS is on a headless Raspberry Pi with SSH acce
 4. Press **Ctrl-B**, then **D** to disconnect from the `tmux` session. Run `tmux attach` to connect to it. Refer to the [tmux repository](https://github.com/tmux/tmux/wiki) for more information.
 
 
-See [[Customization]] for further instructions on personalizing your installation.
+See [[Customization]] for further instructions on personalizing your installation, including how to substitute video file names with any other name in the JSON schedule file.
