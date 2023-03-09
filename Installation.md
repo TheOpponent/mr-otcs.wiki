@@ -15,7 +15,7 @@ Mr. OTCS has been tested in Debian Linux, including Raspberry Pi 3B running Rasp
 ## Raspberry Pi Requirements
 - 32-bit Raspberry Pi OS Lite (64-bit is not tested)
 - SSH access: To enable SSH, add a blank file named **ssh** to the root of the SD card.
-- `gpu_mem=256` in config.txt in the root of the SD card
+- At least `gpu_mem=128` in config.txt in the root of the SD card — Higher resolutions and framerates may need higher values.
 
 Starting with Bullseye, Raspberry Pi OS has deprecated the `h264_omx` codec and recommends `h264_v4l2m2m` instead. If you're using Raspberry Pi OS Lite Buster, `h264_omx` can be used there.
 
