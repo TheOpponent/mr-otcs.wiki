@@ -27,7 +27,7 @@ Refer to **[config_default.ini](https://github.com/TheOpponent/mr-otcs/blob/mast
     - The original `MEDIA_PLAYER_PATH` option in `[Paths]` must be changed to `/usr/bin/ffmpeg` to use the packaged version. 
     - A new option, `RTMP_STREAMER_PATH` in `[Paths]`, is set to `/usr/local/bin/ffmpeg`, where the latter is compiled to.
     - ffprobe is no longer used, so the `FFPROBE_PATH` option can be deleted.
-- `MEDIA_PLAYER_BEFORE_ARGUMENTS` and `MEDIA_PLAYER_AFTER_ARGUMENTS` have been replaced with `MEDIA_PLAYER_ARGUMENTS` in `[VideoOptions]`. The default value for this new option combines the defaults of the originals, using `"{file}"` (with quotes) as the substitution for the current file from the playlist, and adds `-loglevel fatal` to eliminate the regular updates on encoding progress.
+- `MEDIA_PLAYER_BEFORE_ARGUMENTS` and `MEDIA_PLAYER_AFTER_ARGUMENTS` have been replaced with `MEDIA_PLAYER_ARGUMENTS` in `[VideoOptions]`. The default value for this new option combines the defaults of the originals, using `{file}` as the substitution for the current file from the playlist, `{video_padding}` for the `VIDEO_PADDING` option, and adds `-loglevel fatal` to eliminate the regular updates on encoding progress.
 - Two new options, `STREAM_URL` and `RTMP_ARGUMENTS`, are used for the RTMP ffmpeg process. 
     - The `FFMPEG_OUTPUT` option from ffmpeg.sh should be moved into `STREAM_URL` in `[VideoOptions]`, and `RTMP_ARGUMENTS` in `[VideoOptions]` changed if the default ffmpeg command line was changed in ffmpeg.sh. 
     - After migrating these options, otcs.py and ffmpeg.sh can be deleted.
