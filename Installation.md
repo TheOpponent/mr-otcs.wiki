@@ -45,7 +45,8 @@ rtmp {
    }
 }
 ```
-5. Clone ffmpeg-hls-pts-discontinuity-reclock and compile. As it will be used only for delivering the encoded video to an RTMP server, no additional libraries will be needed.
+5. Reload the nginx service: `sudo service nginx reload`
+6. Clone ffmpeg-hls-pts-discontinuity-reclock and compile. As it will be used only for delivering the encoded video to an RTMP server, no additional libraries will be needed.
 
    For Raspberry Pi:
 ```sh
@@ -90,17 +91,18 @@ cd ~ && git clone --depth 1 https://github.com/jjustman/ffmpeg-hls-pts-discontin
  && sudo make install
 ```
 
-6. Get the latest .tar.gz file from the [releases](https://github.com/TheOpponent/mr-otcs/releases/latest), extract it, and change directory into it.
-7. Create a Python venv: `python3 -m venv .venv && source .venv/bin/activate`
-8. Update `pip` and install Python dependencies with one of these methods: 
+7. Get the latest .tar.gz file from the [releases](https://github.com/TheOpponent/mr-otcs/releases/latest), extract it, and change directory into it.
+8. Create a Python venv: `python3 -m venv .venv && source .venv/bin/activate`
+9. Install Python dependencies with one of these methods: 
     - From apt (recommended): `sudo apt install fabric python3-pebble python3-psutil python3-pymediainfo python3-requests`
     - From pip: `pip install --upgrade pip && pip install -r requirements.txt`
-9. Place video files and subdirectories into a single directory. This will be your `BASE_PATH`.
-10. Create a copy of **config_default.ini** and name it **config.ini**. Edit for your environment, ensuring that `BASE_PATH` and `STREAM_URL` are changed from their defaults.
+10. Place video files and subdirectories into a single directory. This will be your `BASE_PATH`.
+11. Create a copy of **config_default.ini** and name it **config.ini**. Edit for your environment, ensuring that `BASE_PATH` and `STREAM_URL` are changed from their defaults.
     - For Twitch streaming, the ideal `STREAM_URL` can be obtained from https://stream.twitch.tv/ingests/.
     - For non-Raspberry Pi platforms, the `MEDIA_PLAYER_ARGUMENTS` will need to be edited to change the codec from `-c:v h264_v4l2m2m` to `-c:v h264`.
     - (Advanced) You can set the environment variable `MR_OTCS_CONFIG_INI` to change the location of the default config file.
-11. Create a text file named **playlist.txt** and insert video file names you wish to broadcast in order. Include subdirectories where applicable.
+12. Create a text file named **playlist.txt** and insert video file names you wish to broadcast in order. Include subdirectories where applicable.
+    - Alternatively, read the instructions in **playlist_default.txt** and then rename it to **playlist.txt**.
 
 # Writing the Playlist
 There are three types of entries that can be written in the playlist text file.
