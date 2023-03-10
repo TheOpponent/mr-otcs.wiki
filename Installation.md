@@ -92,10 +92,9 @@ cd ~ && git clone --depth 1 https://github.com/jjustman/ffmpeg-hls-pts-discontin
 ```
 
 7. Get the latest .tar.gz file from the [releases](https://github.com/TheOpponent/mr-otcs/releases/latest), extract it, and change directory into it.
-8. Create a Python venv: `python3 -m venv .venv && source .venv/bin/activate`
 9. Install Python dependencies with one of these methods: 
     - From apt (recommended): `sudo apt install fabric python3-pebble python3-psutil python3-pymediainfo python3-requests`
-    - From pip: `pip install --upgrade pip && pip install -r requirements.txt`
+    - Create a Python venv and install dependencies from pip: `python3 -m venv .venv && source .venv/bin/activate && pip install --upgrade pip && pip install -r requirements.txt`
 10. Place video files and subdirectories into a single directory. This will be your `BASE_PATH`.
 11. Create a copy of **config_default.ini** and name it **config.ini**. Edit for your environment, ensuring that `BASE_PATH` and `STREAM_URL` are changed from their defaults.
     - For Twitch streaming, the ideal `STREAM_URL` can be obtained from https://stream.twitch.tv/ingests/.
@@ -122,7 +121,8 @@ See [[Customization]] for further instructions on personalizing your installatio
 While the expected usage of Mr. OTCS is on a headless Raspberry Pi with SSH access, these instructions can be used for any Linux environment.
 
 1. Open a `tmux` session to allow it to continue after disconnecting from the terminal: `tmux`
-2. In the `tmux` session, ensure you're in the Mr. OTCS directory, and activate the venv: `source .venv/bin/activate`
+2. In the `tmux` session, ensure you're in the Mr. OTCS directory.
+    - If you installed dependencies with a venv and pip, activate the venv: `source .venv/bin/activate`
 3. Start Mr. OTCS: `python3 main.py`
     - Alternate config files, which may contain different stream URLs or video libraries, can be specified as the first command line argument: `python3 main.py alt_config.ini`
 4. Press **Ctrl-B**, then **D** to disconnect from the `tmux` session. Run `tmux attach` to connect to it. Refer to the [tmux repository](https://github.com/tmux/tmux/wiki) for more information.
