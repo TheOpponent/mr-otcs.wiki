@@ -24,7 +24,8 @@ Keep in mind that all models of the Raspberry Pi have a limit of 1080p30 for har
 
 # Installation
 1. Update system: `sudo apt update && sudo apt upgrade`
-2. Install `python3-venv`, `libmediainfo0v5` package, and nginx and the RTMP module: `sudo apt install python3-venv libmediainfo0v5 nginx libnginx-mod-rtmp`
+2. Install `libmediainfo0v5` package and nginx and the RTMP module: `sudo apt install python3-venv libmediainfo0v5 nginx libnginx-mod-rtmp`
+    - (Advanced) For developers, install `python3-venv` package as well from apt or pip.
 3. Run nginx service on startup: `sudo systemctl enable nginx`
 4. Update the default nginx.conf file to include an `rtmp` directive. In `/etc/nginx/nginx.conf`, add the following to the bottom of the file:
 ```nginx
@@ -94,11 +95,14 @@ cd ~ && git clone --depth 1 https://github.com/jjustman/ffmpeg-hls-pts-discontin
 7. Get the latest .tar.gz file from the [releases](https://github.com/TheOpponent/mr-otcs/releases/latest), extract it, and change directory into it.
 9. Install Python dependencies with one of these methods: 
     - From apt (recommended): `sudo apt install fabric python3-pebble python3-psutil python3-pymediainfo python3-requests`
-    - Create a Python venv and install dependencies from pip: `python3 -m venv .venv && source .venv/bin/activate && pip install --upgrade pip && pip install -r requirements.txt`
+    - From pip:
+        - (Advanced) For developers, create a venv first: `python3 -m venv .venv && source .venv/bin/activate`
+        - `pip install --upgrade pip && pip install -r requirements.txt`
 10. Place video files and subdirectories into a single directory. This will be your `BASE_PATH`.
 11. Create a copy of **config_default.ini** and name it **config.ini**. Edit for your environment, ensuring that `BASE_PATH` and `STREAM_URL` are changed from their defaults.
     - For Twitch streaming, the ideal `STREAM_URL` can be obtained from https://stream.twitch.tv/ingests/.
     - For non-Raspberry Pi platforms, the `MEDIA_PLAYER_ARGUMENTS` will need to be edited to change the codec from `-c:v h264_v4l2m2m` to `-c:v h264`.
+    - Multiple config files can be created which may contain different stream URLs or video libraries. These can override the default config file by specifying it as the first command line argument.
     - (Advanced) You can set the environment variable `MR_OTCS_CONFIG_INI` to change the location of the default config file.
 12. Create a text file named **playlist.txt** and insert video file names you wish to broadcast in order. Include subdirectories where applicable.
     - Alternatively, read the instructions in **playlist_default.txt** and then rename it to **playlist.txt**.
@@ -122,7 +126,7 @@ While the expected usage of Mr. OTCS is on a headless Raspberry Pi with SSH acce
 
 1. Open a `tmux` session to allow it to continue after disconnecting from the terminal: `tmux`
 2. In the `tmux` session, ensure you're in the Mr. OTCS directory.
-    - If you installed dependencies with a venv and pip, activate the venv: `source .venv/bin/activate`
+    - If you created a venv and installed dependencies into it, activate the venv: `source .venv/bin/activate`
 3. Start Mr. OTCS: `python3 main.py`
-    - Alternate config files, which may contain different stream URLs or video libraries, can be specified as the first command line argument: `python3 main.py alt_config.ini`
+    - Alternate config files can be specified as the first command line argument: `python3 main.py alt_config.ini`
 4. Press **Ctrl-B**, then **D** to disconnect from the `tmux` session. Run `tmux attach` to connect to it. Refer to the [tmux repository](https://github.com/tmux/tmux/wiki) for more information.
