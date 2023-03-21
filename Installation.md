@@ -1,16 +1,16 @@
 _These instructions are for Mr. OTCS version 2.0. For instructions on older versions, see [[Installation on Raspberry Pi (1.x)]]._
 
-Mr. OTCS has been tested in Debian Linux, including Raspberry Pi 3B running Raspberry Pi OS Lite Buster, Raspberry Pi 4B running Raspberry Pi OS Lite Bullseye, and Windows 10 via WSL2 running Debian Bullseye.
+Mr. OTCS has been tested in Debian Linux, including Raspberry Pi 4B running Raspberry Pi OS Lite Bullseye and Windows 10 via WSL2 running Debian Bullseye.
 
 # Requirements
 - Python 3.7 or newer (pre-installed on most Linux distributions)
-- (Recommended) `tmux`: `sudo apt install tmux`
 - nginx and the ngnix RTMP module
 - MediaInfo
 - ffmpeg
 - [ffmpeg-hls-pts-discontinuity-reclock](https://github.com/jjustman/ffmpeg-hls-pts-discontinuity-reclock), a fork of ffmpeg with support for repairing HLS discontinuities
   - This fork and the packaged ffmpeg will be used simultaneously.
   - This fork was created in 2019 and has not been updated since. As of this writing (March 2023), mainline ffmpeg does not support the discontinuity reclock features of this fork. In the future, it may become incompatible with mainline ffmpeg or fail to compile on newer platforms.
+- tmux
 
 ## Raspberry Pi Requirements
 - 32-bit Raspberry Pi OS Lite (64-bit is not tested)
@@ -24,7 +24,7 @@ Keep in mind that all models of the Raspberry Pi have a limit of 1080p30 for har
 
 # Installation
 1. Update system: `sudo apt update && sudo apt upgrade`
-2. Install `libmediainfo0v5` package and nginx and the RTMP module: `sudo apt install python3-venv libmediainfo0v5 nginx libnginx-mod-rtmp`
+2. Install ffmpeg, `libmediainfo0v5` package, nginx, the RTMP module, tmux, and Git: `sudo apt install ffmpeg libmediainfo0v5 nginx libnginx-mod-rtmp tmux git`
     - (Advanced) For developers, install `python3-venv` package as well from apt or pip.
 3. Run nginx service on startup: `sudo systemctl enable nginx`
 4. Update the default nginx.conf file to include an `rtmp` directive. In `/etc/nginx/nginx.conf`, add the following to the bottom of the file:
@@ -59,9 +59,6 @@ cd ~ && git clone --depth 1 https://github.com/jjustman/ffmpeg-hls-pts-discontin
    --extra-libs="-lpthread -lm -latomic" \
    --arch=armel \
    --enable-mmal \
-   --enable-libv4l2 \
-   --enable-omx \
-   --enable-omx-rpi \
    --enable-gpl \
    --disable-librtmp \
    --enable-nonfree \
@@ -93,18 +90,19 @@ cd ~ && git clone --depth 1 https://github.com/jjustman/ffmpeg-hls-pts-discontin
 ```
 
 7. Get the latest .tar.gz file from the [releases](https://github.com/TheOpponent/mr-otcs/releases/latest), extract it, and change directory into it.
-9. Install Python dependencies with one of these methods: 
-    - From apt (recommended): `sudo apt install fabric python3-pebble python3-psutil python3-pymediainfo python3-requests`
+9. Install Python dependencies (except Pebble) with one of these methods: 
+    - From apt (recommended): `sudo apt install fabric python3-psutil python3-pymediainfo python3-requests`
     - From pip:
-        - (Advanced) For developers, create a venv first: `python3 -m venv .venv && source .venv/bin/activate`
+        - _(Advanced)_ For developers, create a venv first: `python3 -m venv .venv && source .venv/bin/activate`
         - `pip install --upgrade pip && pip install -r requirements.txt`
-10. Place video files and subdirectories into a single directory. This will be your `BASE_PATH`.
-11. Create a copy of **config_default.ini** and name it **config.ini**. Edit for your environment, ensuring that `BASE_PATH` and `STREAM_URL` are changed from their defaults.
+10. Install Pebble 5.0.3 from pip, as the packaged version (4.6.0) is currently not compatible with this script: `pip install pebble`
+11. Place video files and subdirectories into a single directory. This will be your `BASE_PATH`.
+12. Create a copy of **config_default.ini** and name it **config.ini**. Edit for your environment, ensuring that `BASE_PATH` and `STREAM_URL` are changed from their defaults.
     - For Twitch streaming, the ideal `STREAM_URL` can be obtained from https://stream.twitch.tv/ingests/.
     - For non-Raspberry Pi platforms, the `MEDIA_PLAYER_ARGUMENTS` will need to be edited to change the codec from `-c:v h264_v4l2m2m` to `-c:v h264`.
     - Multiple config files can be created which may contain different stream URLs or video libraries. These can override the default config file by specifying it as the first command line argument.
-    - (Advanced) You can set the environment variable `MR_OTCS_CONFIG_INI` to change the location of the default config file.
-12. Create a text file named **playlist.txt** and insert video file names you wish to broadcast in order. Include subdirectories where applicable.
+    - _(Advanced)_ You can set the environment variable `MR_OTCS_CONFIG_INI` to change the location of the default config file.
+13. Create a text file named **playlist.txt** and insert video file names you wish to broadcast in order. Include subdirectories where applicable.
     - Alternatively, read the instructions in **playlist_default.txt** and then rename it to **playlist.txt**.
 
 # Writing the Playlist
