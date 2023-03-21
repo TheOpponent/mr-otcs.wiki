@@ -47,7 +47,7 @@ New: `RTMP_STREAMER_PATH` | Default is `/usr/local/bin/ffmpeg`, the former defau
 Option | Change
 -------|--------
 New: `STREAM_URL` | Copy your old stream URL from `FFMPEG_OUTPUT` in ffmpeg.sh.
-New: `CHECK_URL` | Default is `https://google.com`.
+New: `CHECK_URL` | Default is `https://google.com, https://twitch.tv, https://github.com, https://amazon.com, https://canhazip.com, https://1.1.1.1, https://8.8.8.8`.
 New: `CHECK_INTERVAL` | Default is 60.
 `MEDIA_PLAYER_BEFORE_ARGUMENTS` | No longer used; see `MEDIA_PLAYER_ARGUMENTS`.
 `MEDIA_PLAYER_AFTER_ARGUMENTS` | No longer used; see `MEDIA_PLAYER_ARGUMENTS`.
