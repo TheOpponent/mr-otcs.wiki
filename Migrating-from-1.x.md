@@ -51,7 +51,7 @@ New: `CHECK_URL` | Default is `https://google.com, https://twitch.tv, https://gi
 New: `CHECK_INTERVAL` | Default is 60.
 `MEDIA_PLAYER_BEFORE_ARGUMENTS` | No longer used; see `MEDIA_PLAYER_ARGUMENTS`.
 `MEDIA_PLAYER_AFTER_ARGUMENTS` | No longer used; see `MEDIA_PLAYER_ARGUMENTS`.
-New: `MEDIA_PLAYER_ARGUMENTS` | Combine `MEDIA_PLAYER_BEFORE_ARGUMENTS`, the keyword `{file}`, and `MEDIA_PLAYER_AFTER_ARGUMENTS`, in that order. The keyword `{video_padding}` is used as the value for arguments on video and audio padding. The old options can be deleted.
+New: `MEDIA_PLAYER_ARGUMENTS` | Combine `MEDIA_PLAYER_BEFORE_ARGUMENTS`, the keyword `{file}`, and `MEDIA_PLAYER_AFTER_ARGUMENTS`, in that order. The keyword `{video_padding}` is used as the value for arguments on video and audio padding. The old options can be deleted. Additionally, the new default settings for ffmpeg change the `-loglevel` setting to `fatal` to minimize console output.
 New: `RTMP_ARGUMENTS` | If you changed the ffmpeg command line in ffmpeg.sh, copy it here.
 New: `STREAM_TIME_BEFORE_RESTART`, `STREAM_RESTART_WAIT` | After the stream runs for the amount in minutes in `STREAM_TIME_BEFORE_RESTART`, the stream stops, waits for the amount in seconds in `STREAM_RESTART_WAIT`, and restarts. Defaults are 2879, or 48 hours minus 1 minute; and 10 seconds respectively.
 New: `STREAM_RESTART_MINIMUM_TIME` | The stream is guaranteed to run this many minutes and will ignore `%RESTART` and `%INSTANT_RESTART` commands in the playlist if it has been running for less than this amount. Default is 30 minutes.
