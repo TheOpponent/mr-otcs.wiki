@@ -10,7 +10,7 @@ Mr. OTCS has been tested in Debian Linux, including Raspberry Pi 4B running Rasp
 - [ffmpeg-hls-pts-discontinuity-reclock](https://github.com/jjustman/ffmpeg-hls-pts-discontinuity-reclock), a fork of ffmpeg with support for repairing HLS discontinuities
   - This fork and the packaged ffmpeg will be used simultaneously.
   - This fork was created in 2019 and has not been updated since. As of this writing (March 2023), mainline ffmpeg does not support the discontinuity reclock features of this fork. In the future, it may become incompatible with mainline ffmpeg or fail to compile on newer platforms.
-- tmux
+- tmux or another terminal multiplexer
 
 ## Raspberry Pi Requirements
 - 32-bit Raspberry Pi OS Lite (64-bit is not tested)
@@ -25,7 +25,7 @@ Keep in mind that all models of the Raspberry Pi have a limit of 1080p30 for har
 # Installation
 1. Update system: `sudo apt update && sudo apt upgrade`
 2. Install ffmpeg, `libmediainfo0v5` package, nginx, the RTMP module, tmux, and Git: `sudo apt install ffmpeg libmediainfo0v5 nginx libnginx-mod-rtmp tmux git`
-    - (Advanced) For developers, install `python3-venv` package as well from apt or pip.
+    - _(Advanced)_ For developers, install `python3-venv` package as well from apt or pip.
 3. Run nginx service on startup: `sudo systemctl enable nginx`
 4. Update the default nginx.conf file to include an `rtmp` directive. In `/etc/nginx/nginx.conf`, add the following to the bottom of the file:
 ```nginx
@@ -120,11 +120,22 @@ There are three types of entries that can be written in the playlist text file.
 See [[Customization]] for further instructions on personalizing your installation, including how to substitute video file names with any other name in the JSON schedule file.
 
 # Running Mr. OTCS
-While the expected usage of Mr. OTCS is on a headless Raspberry Pi with SSH access, these instructions can be used for any Linux environment.
+The recommended usage of Mr. OTCS is on a headless Raspberry Pi with SSH access running Python in tmux or another terminal multiplexer. For other use cases, simply running `python3 main.py` with an optional path to an alternate config file will begin the script.
 
+## Running Manually
 1. Open a `tmux` session to allow it to continue after disconnecting from the terminal: `tmux`
 2. In the `tmux` session, ensure you're in the Mr. OTCS directory.
     - If you created a venv and installed dependencies into it, activate the venv: `source .venv/bin/activate`
 3. Start Mr. OTCS: `python3 main.py`
     - Alternate config files can be specified as the first command line argument: `python3 main.py alt_config.ini`
 4. Press **Ctrl-B**, then **D** to disconnect from the `tmux` session. Run `tmux attach` to connect to it. Refer to the [tmux repository](https://github.com/tmux/tmux/wiki) for more information.
+
+## Running on Boot
+This assumes a user is logged in automatically on reboot. On Raspberry Pi, the default user `pi` is logged in automatically unless the system is configured not to.
+1. Edit the default user's crontab: `crontab -e`
+2. Add this line to the bottom of the file: `@reboot tmux new-session -d 'python3 /home/pi/mr-otcs/main.py'`
+    - If you created a venv and installed dependencies into it, use this line instead: `@reboot tmux new-session -d 'source .venv/bin/activate && python3 /home/pi/mr-otcs/main.py'`
+    - Change the path to the location of main.py as necessary.
+    - Alternate config files can be specified as the first command line argument for `python3` following main.py.
+3. This will start a tmux session on boot for the current user. You can access it with `tmux attach`.
+4. Reboot, or follow the Running Manually instructions above.
