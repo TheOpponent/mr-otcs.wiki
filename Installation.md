@@ -123,12 +123,12 @@ See [[Customization]] for further instructions on personalizing your installatio
 The recommended usage of Mr. OTCS is on a headless Raspberry Pi with SSH access running Python in tmux or another terminal multiplexer. For other use cases, simply running `python3 main.py` with an optional path to an alternate config file will begin the script.
 
 ## Running Manually
-1. Open a `tmux` session to allow it to continue after disconnecting from the terminal: `tmux`
-2. In the `tmux` session, ensure you're in the Mr. OTCS directory.
+1. Open a tmux session to allow it to continue after disconnecting from the terminal: `tmux`
+2. In the tmux session, ensure you're in the Mr. OTCS directory.
     - If you created a venv and installed dependencies into it, activate the venv: `source .venv/bin/activate`
 3. Start Mr. OTCS: `python3 main.py`
     - Alternate config files can be specified as the first command line argument: `python3 main.py alt_config.ini`
-4. Press **Ctrl-B**, then **D** to disconnect from the `tmux` session. Run `tmux attach` to connect to it. Refer to the [tmux repository](https://github.com/tmux/tmux/wiki) for more information.
+4. Press **Ctrl-B**, then **D** to disconnect from the tmux session. Run `tmux attach` to connect to it. Refer to the [tmux repository](https://github.com/tmux/tmux/wiki) for more information.
 
 ## Running on Boot
 This assumes a user is logged in automatically on reboot. On Raspberry Pi, the default user `pi` is logged in automatically unless the system is configured not to.
@@ -137,5 +137,5 @@ This assumes a user is logged in automatically on reboot. On Raspberry Pi, the d
     - If you created a venv and installed dependencies into it, use this line instead: `@reboot tmux new-session -d 'source /home/pi/mr-otcs/.venv/bin/activate && python3 /home/pi/mr-otcs/main.py'`
     - Change the path to the location of main.py as necessary.
     - Alternate config files can be specified as the first command line argument for `python3` following main.py.
-3. This will start a tmux session on boot for the current user. You can access it with `tmux attach`.
+3. This will start a tmux session on boot for the current user. Run `tmux attach` to connect to it.
 4. Reboot, or follow the Running Manually instructions above.
