@@ -134,7 +134,7 @@ The recommended usage of Mr. OTCS is on a headless Raspberry Pi with SSH access 
 This assumes a user is logged in automatically on reboot. On Raspberry Pi, the default user `pi` is logged in automatically unless the system is configured not to.
 1. Edit the default user's crontab: `crontab -e`
 2. Add this line to the bottom of the file: `@reboot tmux new-session -d 'python3 /home/pi/mr-otcs/main.py'`
-    - If you created a venv and installed dependencies into it, use this line instead: `@reboot tmux new-session -d 'source .venv/bin/activate && python3 /home/pi/mr-otcs/main.py'`
+    - If you created a venv and installed dependencies into it, use this line instead: `@reboot tmux new-session -d 'source /home/pi/mr-otcs/.venv/bin/activate && python3 /home/pi/mr-otcs/main.py'`
     - Change the path to the location of main.py as necessary.
     - Alternate config files can be specified as the first command line argument for `python3` following main.py.
 3. This will start a tmux session on boot for the current user. You can access it with `tmux attach`.
