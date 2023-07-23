@@ -9,13 +9,13 @@ Mr. OTCS has been tested in Debian Linux, including Raspberry Pi 4B running Rasp
 - ffmpeg
 - [ffmpeg-hls-pts-discontinuity-reclock](https://github.com/jjustman/ffmpeg-hls-pts-discontinuity-reclock), a fork of ffmpeg with support for repairing HLS discontinuities
   - This fork and the packaged ffmpeg will be used simultaneously.
-  - This fork was created in 2019 and has not been updated since. As of this writing (March 2023), mainline ffmpeg does not support the discontinuity reclock features of this fork. In the future, it may become incompatible with mainline ffmpeg or fail to compile on newer platforms.
+  - This fork was created in 2019 and has not been updated since. As of this writing (July 2023), mainline ffmpeg does not support the discontinuity reclock features of this fork. In the future, it may become incompatible with mainline ffmpeg or fail to compile on newer platforms.
 - tmux or another terminal multiplexer
 
 ## Raspberry Pi Requirements
-- 32-bit Raspberry Pi OS Lite (64-bit is not tested)
+- Raspberry Pi OS Lite (32-bit or 64-bit)
 - SSH access: To enable SSH, add a blank file named **ssh** to the root of the SD card.
-- At least `gpu_mem=128` in config.txt in the root of the SD card — Higher resolutions and framerates may need higher values.
+- At least `gpu_mem=96` in config.txt in the root of the SD card — Higher resolutions and framerates may need higher values.
 
 Starting with Bullseye, Raspberry Pi OS has deprecated the `h264_omx` codec and recommends `h264_v4l2m2m` instead. If you're using Raspberry Pi OS Lite Buster, `h264_omx` can be used there.
 
@@ -24,7 +24,7 @@ Keep in mind that all models of the Raspberry Pi have a limit of 1080p30 for har
 
 # Installation
 1. Update system: `sudo apt update && sudo apt upgrade`
-2. Install ffmpeg, `libmediainfo0v5` package, nginx, the RTMP module, tmux, and Git: `sudo apt install ffmpeg libmediainfo0v5 nginx libnginx-mod-rtmp tmux git`
+2. Install ffmpeg, `libmediainfo0v5` package, nginx, the RTMP module, tmux, pip, and Git: `sudo apt install ffmpeg libmediainfo0v5 nginx libnginx-mod-rtmp python3-pip tmux git`
     - _(Advanced)_ For developers, install `python3-venv` package as well from apt or pip.
 3. Run nginx service on startup: `sudo systemctl enable nginx`
 4. Update the default nginx.conf file to include an `rtmp` directive. In `/etc/nginx/nginx.conf`, add the following to the bottom of the file:
@@ -49,7 +49,7 @@ rtmp {
 5. Reload the nginx service: `sudo service nginx reload`
 6. Clone ffmpeg-hls-pts-discontinuity-reclock and compile. As it will be used only for delivering the encoded video to an RTMP server, no additional libraries will be needed.
 
-   For Raspberry Pi:
+For 32-bit Raspberry Pi OS:
 ```sh
 cd ~ && git clone --depth 1 https://github.com/jjustman/ffmpeg-hls-pts-discontinuity-reclock.git \
  && cd ~/ffmpeg-hls-pts-discontinuity-reclock \
@@ -70,7 +70,27 @@ cd ~ && git clone --depth 1 https://github.com/jjustman/ffmpeg-hls-pts-discontin
  && sudo make install
 ```
 
-   For non-Raspberry Pi Debian:
+For 64-bit Raspberry Pi OS:
+```sh
+cd ~ && git clone --depth 1 https://github.com/jjustman/ffmpeg-hls-pts-discontinuity-reclock.git \
+ && cd ~/ffmpeg-hls-pts-discontinuity-reclock \
+ && ./configure \
+   --extra-cflags="-I/usr/local/include" \
+   --extra-ldflags="-L/usr/local/lib" \
+   --extra-libs="-lpthread -lm -latomic" \
+   --arch=arm64 \
+   --enable-gpl \
+   --disable-librtmp \
+   --enable-nonfree \
+   --target-os=linux \
+   --enable-pthreads \
+   --enable-hardcoded-tables \
+   --disable-doc \
+ && make -j$(nproc) \
+ && sudo make install
+```
+
+For non-Raspberry Pi Debian:
 ```sh
 cd ~ && git clone --depth 1 https://github.com/jjustman/ffmpeg-hls-pts-discontinuity-reclock.git \
  && cd ~/ffmpeg-hls-pts-discontinuity-reclock \
@@ -98,7 +118,7 @@ cd ~ && git clone --depth 1 https://github.com/jjustman/ffmpeg-hls-pts-discontin
 10. Install Pebble 5.0.3 from pip, as the packaged version (4.6.0) is currently not compatible with this script: `pip install pebble`
 11. Place video files and subdirectories into a single directory. This will be your `BASE_PATH`.
 12. Create a copy of **config_default.ini** and name it **config.ini**. Edit for your environment, ensuring that `BASE_PATH` and `STREAM_URL` are changed from their defaults.
-    - For Twitch streaming, the ideal `STREAM_URL` can be obtained from https://stream.twitch.tv/ingests/.
+    - For Twitch streaming, the ideal `STREAM_URL` can be obtained from https://help.twitch.tv/s/twitch-ingest-recommendation.
     - For non-Raspberry Pi platforms, the `MEDIA_PLAYER_ARGUMENTS` will need to be edited to change the codec from `-c:v h264_v4l2m2m` to `-c:v h264`.
     - Multiple config files can be created which may contain different stream URLs or video libraries. These can override the default config file by specifying it as the first command line argument.
     - _(Advanced)_ You can set the environment variable `MR_OTCS_CONFIG_INI` to change the location of the default config file.
