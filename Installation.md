@@ -1,15 +1,15 @@
 _These instructions are for Mr. OTCS version 2.0. For instructions on older versions, see [[Installation on Raspberry Pi (1.x)]]._
 
-Mr. OTCS has been tested in Debian Linux, including Raspberry Pi 4B running Raspberry Pi OS Lite Bullseye and Windows 10 via WSL2 running Debian Bullseye.
+Mr. OTCS has been tested in Debian Linux, including Raspberry Pi 4B running Raspberry Pi OS Lite Bullseye and Windows 10 via WSL2 running Debian Bullseye. The instructions below are for Debian.
 
 # Requirements
 - Python 3.7 or newer (pre-installed on most Linux distributions)
 - nginx and the ngnix RTMP module
 - MediaInfo
-- ffmpeg
-- [ffmpeg-hls-pts-discontinuity-reclock](https://github.com/jjustman/ffmpeg-hls-pts-discontinuity-reclock), a fork of ffmpeg with support for repairing HLS discontinuities
+- Mainline ffmpeg, from official source or your distribution's package manager
+- [neckro's ffmpeg fork](https://github.com/neckro/FFmpeg), with patches to support repairing HLS discontinuities
   - This fork and the packaged ffmpeg will be used simultaneously.
-  - This fork was created in 2019 and has not been updated since. As of this writing (July 2023), mainline ffmpeg does not support the discontinuity reclock features of this fork. In the future, it may become incompatible with mainline ffmpeg or fail to compile on newer platforms.
+  - This fork was created in 2021. As of this writing (August 2023), mainline ffmpeg does not support the discontinuity reclock features of this fork. In the future, it may become incompatible with mainline ffmpeg or fail to compile on newer platforms.
 - tmux or another terminal multiplexer
 
 ## Raspberry Pi Requirements
@@ -47,12 +47,12 @@ rtmp {
 }
 ```
 5. Reload the nginx service: `sudo service nginx reload`
-6. Clone ffmpeg-hls-pts-discontinuity-reclock and compile. As it will be used only for delivering the encoded video to an RTMP server, no additional libraries will be needed.
+6. Clone neckro's ffmpeg fork and compile. As it will be used only for delivering the encoded video to an RTMP server, no additional libraries will be needed.
 
 For 32-bit Raspberry Pi OS:
 ```sh
-cd ~ && git clone --depth 1 https://github.com/jjustman/ffmpeg-hls-pts-discontinuity-reclock.git \
- && cd ~/ffmpeg-hls-pts-discontinuity-reclock \
+cd ~ && git clone --depth 1 https://github.com/neckro/FFmpeg.git \
+ && cd ~/FFmpeg \
  && ./configure \
    --extra-cflags="-I/usr/local/include" \
    --extra-ldflags="-L/usr/local/lib" \
@@ -72,8 +72,8 @@ cd ~ && git clone --depth 1 https://github.com/jjustman/ffmpeg-hls-pts-discontin
 
 For 64-bit Raspberry Pi OS:
 ```sh
-cd ~ && git clone --depth 1 https://github.com/jjustman/ffmpeg-hls-pts-discontinuity-reclock.git \
- && cd ~/ffmpeg-hls-pts-discontinuity-reclock \
+cd ~ && git clone --depth 1 https://github.com/neckro/FFmpeg.git \
+ && cd ~/FFmpeg \
  && ./configure \
    --extra-cflags="-I/usr/local/include" \
    --extra-ldflags="-L/usr/local/lib" \
@@ -92,8 +92,8 @@ cd ~ && git clone --depth 1 https://github.com/jjustman/ffmpeg-hls-pts-discontin
 
 For non-Raspberry Pi Debian:
 ```sh
-cd ~ && git clone --depth 1 https://github.com/jjustman/ffmpeg-hls-pts-discontinuity-reclock.git \
- && cd ~/ffmpeg-hls-pts-discontinuity-reclock \
+cd ~ && git clone --depth 1 https://github.com/neckro/FFmpeg.git \
+ && cd ~/FFmpeg \
  && ./configure \
    --extra-cflags=-I/usr/local/include \
    --extra-ldflags=-L/usr/local/lib \
