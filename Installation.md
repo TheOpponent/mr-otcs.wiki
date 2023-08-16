@@ -15,7 +15,7 @@ Mr. OTCS has been tested in Debian Linux, including Raspberry Pi 4B running Rasp
 ## Raspberry Pi Requirements
 - Raspberry Pi OS Lite (32-bit or 64-bit)
 - SSH access: To enable SSH, add a blank file named **ssh** to the root of the SD card.
-- At least `gpu_mem=96` in config.txt in the root of the SD card — Higher resolutions and framerates may need higher values.
+- At least `gpu_mem=128` in config.txt in the root of the SD card — Higher resolutions and framerates may need higher values.
 
 Starting with Bullseye, Raspberry Pi OS has deprecated the `h264_omx` codec and recommends `h264_v4l2m2m` instead. If you're using Raspberry Pi OS Lite Buster, `h264_omx` can be used there.
 
@@ -24,6 +24,7 @@ Keep in mind that all models of the Raspberry Pi have a limit of 1080p30 for har
 
 # Installation
 1. Update system: `sudo apt update && sudo apt upgrade`
+    - On Raspberry Pi, if `gpu_mem` has not been increased in config.txt, do so now: `sudo nano /boot/config.txt` and add `gpu_mem=128` at the bottom of the file, then `sudo reboot`. You can set this number higher if your Rasbperry Pi has more RAM. See the [Raspberry Pi documentation](https://www.raspberrypi.com/documentation/computers/config_txt.html#gpu_mem) for more information.
 2. Install ffmpeg, `libmediainfo0v5` package, nginx, the RTMP module, tmux, pip, and Git: `sudo apt install ffmpeg libmediainfo0v5 nginx libnginx-mod-rtmp python3-pip tmux git`
     - _(Advanced)_ For developers, install `python3-venv` package as well from apt or pip.
 3. Run nginx service on startup: `sudo systemctl enable nginx`
