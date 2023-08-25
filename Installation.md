@@ -14,6 +14,7 @@ Mr. OTCS has been tested in Debian Linux, including Raspberry Pi 4B running Rasp
 
 ## Raspberry Pi Requirements
 - Raspberry Pi OS Lite (32-bit or 64-bit)
+    - 32-bit Raspberry Pi OS is recommended over 64-bit for stability reasons.
 - SSH access: To enable SSH, add a blank file named **ssh** to the root of the SD card.
 - At least `gpu_mem=128` in config.txt in the root of the SD card — Higher resolutions and framerates may need higher values.
 
