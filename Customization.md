@@ -14,6 +14,7 @@ As of version 1.4.0, Mr. OTCS writes a JSON file to `SCHEDULE_PATH` (by default 
 - `previous_files` - An array of JavaScript objects in the same format as above, in reverse chronological order. If the script did not output any previous files, this is an empty array.
 - `program_start_time` - Date and time Mr. OTCS began, not accounting for any restarts. (_New in version 2.0.0._)
 - `video_start_time` - Date and time the current video began. (_New in version 2.0.0._)
+- `offset_time` - A number set in `SCHEDULE_OFFSET` in config.ini. This can be used to calculate an offset for the schedule times. (_New in version 2.1.0._)
 - `script_version` - A string containing the version number of the Mr. OTCS script.
 
 See [schedule.json](https://github.com/TheOpponent/mr-otcs/blob/master/schedule.json) in this repository for a sample file with these fields in use.
