@@ -13,7 +13,7 @@ Mr. OTCS has been tested in Debian Linux, including Raspberry Pi 4B running Rasp
 - tmux or another terminal multiplexer
 
 ## Raspberry Pi Requirements
-- Raspberry Pi OS Lite (32-bit or 64-bit)
+- Raspberry Pi OS Lite (32-bit)
     - 64-bit Raspberry Pi OS is not recommended due to stability reasons. Tests with 64-bit Bullseye result in GPU memory errors after several consecutive days of streaming which necessitate a system restart.
 - SSH access: To enable SSH, add a blank file named **ssh** to the root of the SD card.
 - At least `gpu_mem=128` in config.txt in the root of the SD card — Higher resolutions and framerates may need higher values.
