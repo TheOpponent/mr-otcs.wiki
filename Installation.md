@@ -14,7 +14,7 @@ Mr. OTCS has been tested in Debian Linux, including Raspberry Pi 4B running Rasp
 
 ## Raspberry Pi Requirements
 - Raspberry Pi OS Lite (32-bit or 64-bit)
-    - 32-bit Raspberry Pi OS is recommended over 64-bit for stability reasons.
+    - 64-bit Raspberry Pi OS is not recommended due to stability reasons. Tests with 64-bit Bullseye result in GPU memory errors after several consecutive days of streaming which necessitate a system restart.
 - SSH access: To enable SSH, add a blank file named **ssh** to the root of the SD card.
 - At least `gpu_mem=128` in config.txt in the root of the SD card — Higher resolutions and framerates may need higher values.
 
@@ -118,6 +118,7 @@ cd ~ && git clone --depth 1 https://github.com/neckro/FFmpeg.git \
         - _(Advanced)_ For developers, create a venv first: `python3 -m venv .venv && source .venv/bin/activate`
         - `pip install --upgrade pip && pip install -r requirements.txt`
 10. Install Pebble 5.0.3 from pip, as the packaged version (4.6.0) is currently not compatible with this script: `pip install pebble`
+    - If you have issues with SSH upload, install Paramiko version 3.2.0 from pip as well: `pip install paramiko==3.2.0`
 11. Place video files and subdirectories into a single directory. This will be your `BASE_PATH`.
 12. Create a copy of **config_default.ini** and name it **config.ini**. Edit for your environment, ensuring that `BASE_PATH` and `STREAM_URL` are changed from their defaults.
     - For Twitch streaming, the ideal `STREAM_URL` can be obtained from https://help.twitch.tv/s/twitch-ingest-recommendation.
