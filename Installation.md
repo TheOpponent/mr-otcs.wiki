@@ -124,6 +124,7 @@ cd ~ && git clone --depth 1 https://github.com/neckro/FFmpeg.git \
     - For Twitch streaming, the ideal `STREAM_URL` can be obtained from https://help.twitch.tv/s/twitch-ingest-recommendation.
     - For non-Raspberry Pi platforms, the `MEDIA_PLAYER_ARGUMENTS` will need to be edited to change the codec from `-c:v h264_v4l2m2m` to `-c:v h264`.
     - Multiple config files can be created which may contain different stream URLs or video libraries. These can override the default config file by specifying it as the first command line argument.
+    - `VIDEO_PADDING` should be at least 1 when using ffmpeg. Setting it to 0 may cause encoding to silently fail at the end of the first video.
     - _(Advanced)_ You can set the environment variable `MR_OTCS_CONFIG_INI` to change the location of the default config file.
 13. Create a text file named **playlist.txt** and insert video file names you wish to broadcast in order. Include subdirectories where applicable.
     - Alternatively, read the instructions in **playlist_default.txt** and then rename it to **playlist.txt**.
