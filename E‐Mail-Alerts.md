@@ -15,7 +15,7 @@ E-mails from Mr. OTCS will start with "[Mr. OTCS]" in the subject. This name can
 Event triggers currently include:
 * `MAIL_ALERT_ON_STREAM_DOWN`: Stream stops due to an error, and Mr. OTCS attempts to recover
 * `MAIL_ALERT_ON_STREAM_RESUME`: Stream resumes after recovering from an error
-* `MAIL_ALERT_ON_PROGRAM_ERROR`: Mr. OTCS exits due to an unrecoverable error
+* `MAIL_ALERT_ON_PROGRAM_ERROR`: Mr. OTCS exits due to an unrecoverable error (Only on caught exceptions; may not always trigger)
 * `MAIL_ALERT_ON_COMMAND`: The playlist reaches a `%MAIL` command
 * `MAIL_ALERT_ON_PLAYLIST_LOOP`: The playlist loops
 * `MAIL_ALERT_ON_PLAYLIST_STOP`: The playlist reaches a `%STOP` command and Mr. OTCS exits
