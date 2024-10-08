@@ -7,7 +7,7 @@ A new section, `[Mail]`, has been added to **[config_default.ini](https://github
 
 Included is a `MAIL_ENV_CONFIG` option to use environment variables instead of entering login information in plaintext. Currently, login via SSL and STARTTLS with a normal password is supported. It is recommended to use the same address for the From and To fields.
 
-At program start, the daemon will test the login information. If authentication fails, the daemon will deactivate itself.
+At program start, the daemon will test the login information. If authentication fails due to incorrect login information, the daemon will deactivate itself. If login does not succeed for other reasons, such as connection timeout, it will retry the next time an e-mail is generated.
 
 E-mails from Mr. OTCS will start with "[Mr. OTCS]" in the subject. This name can be customized in `MAIL_PROGRAM_NAME` to distinguish messages from multiple Mr. OTCS instances.
 
