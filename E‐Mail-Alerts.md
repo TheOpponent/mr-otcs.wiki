@@ -27,6 +27,8 @@ If the stream stops due to loss of internet connectivity, no e-mail will be sent
 
 The new `%MAIL` playlist command added in version 2.2.0 can contain a message, such as `%MAIL The halfway point of the schedule is starting.`. The first 50 characters of the message will be included in the subject line, with the full message included in the body.
 
+Alerts regarding the playlist looping will be sent only once per hour. Any more such messages generated within the hour will be discarded.
+
 # New Version Notifications
 The option `VERSION_CHECK_INTERVAL` in `[Misc]` controls how often new versions are checked. The check is performed even if `MAIL_ALERT_ON_NEW_VERSION` is disabled, with the only notification being given in standard output, which is very likely to be missed. Information on the newest version is stored in **version.json**, and only one e-mail will be sent per version. To reset this notification, delete **version.json**. 
 
