@@ -1,4 +1,4 @@
-Version 2.2.0 adds a simple e-mail daemon that can send short alert messages for various stream events. 
+Version 2.2.0 adds a simple e-mail daemon that can send short alert messages for various stream events. All messages sent by the daemon are plaintext.
 
 **Note: The e-mail features are currently in beta. Use at your own risk.**
 
