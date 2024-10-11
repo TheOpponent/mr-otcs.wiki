@@ -39,7 +39,7 @@ To also get notifications for beta and other pre-release versions, both `MAIL_AL
 
 # Status Reports
 
-`MAIL_ALERT_STATUS_REPORTS` can be set to a number of days each status report will be sent. Set to 0 to disable.
+`MAIL_ALERT_STATUS_REPORTS` can be set to a number of days each status report will be sent. Default period is 7 days (weekly). Set to 0 to disable.
 
 Sample report:
 ```
