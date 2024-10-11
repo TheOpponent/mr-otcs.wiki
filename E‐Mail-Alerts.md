@@ -63,3 +63,6 @@ Stream uptime rate: 99.99%
 1 stream error since last report:
 2024-10-11 15:08:24 - BackgroundProcessError: RTMP process ended unexpectedly, exit code 234
 ```
+Stream restarts include expected restart events, specifically elapsed time approaching `STREAM_TIME_BEFORE_RESTART`, `%RESTART` and `%INSTANT_RESTART` playlist commands, and pressing Ctrl-C for a manual restart.
+
+Stream errors include any exceptions that cause the stream to restart unexpectedly. Details of such errors are included at the bottom of the report and cleared after the report is generated.
