@@ -3,6 +3,7 @@ Version 2.2.0 adds a simple e-mail daemon that can send short alert messages for
 **Note: The e-mail features are currently in beta. Use at your own risk.**
 
 # Configuration
+
 A new section, `[Mail]`, has been added to **[config_default.ini](https://github.com/TheOpponent/mr-otcs/blob/8d9cc20858e1cc3320da770925aff75554c3ebb3/config_default.ini#L256-L331)**. Copy the section to your own **config.ini** file.
 
 Included is a `MAIL_ENV_CONFIG` option to use environment variables instead of entering login information in plaintext. Currently, login via SSL and STARTTLS with a normal password is supported. It is recommended to use the same address for the From and To fields.
@@ -12,6 +13,7 @@ At program start, the daemon will test the login information. If authentication 
 E-mails from Mr. OTCS will start with "[Mr. OTCS]" in the subject. This name can be customized in `MAIL_PROGRAM_NAME` to distinguish messages from multiple Mr. OTCS instances.
 
 # E-mail Alert Triggers
+
 Event triggers currently include:
 * `MAIL_ALERT_ON_STREAM_DOWN`: Stream stops due to an error, and Mr. OTCS attempts to recover
 * `MAIL_ALERT_ON_STREAM_RESUME`: Stream resumes after recovering from an error
@@ -22,6 +24,7 @@ Event triggers currently include:
 * `MAIL_ALERT_ON_PLAYLIST_END`: The playlist reaches the end, and `STOP_AFTER_LAST_VIDEO` is enabled
 * `MAIL_ALERT_ON_NEW_VERSION`: A new version of Mr. OTCS is available
 * `MAIL_ALERT_ON_NEW_PRERELEASE_VERSION`: A new pre-release version of Mr. OTCS is available
+* `MAIL_ALERT_STATUS_REPORTS`: A regular status report containing statistics for the stream and Mr. OTCS (see below for a sample report)
 
 If the stream stops due to loss of internet connectivity, no e-mail will be sent for the stream going offline as a result, but an e-mail will be sent after the connection is re-established.
 
@@ -33,3 +36,30 @@ Alerts regarding the playlist looping will be sent only once per hour. Any more 
 The option `VERSION_CHECK_INTERVAL` in `[Misc]` controls how often new versions are checked. The check is performed even if `MAIL_ALERT_ON_NEW_VERSION` is disabled, with the only notification being given in standard output, which is very likely to be missed. Information on the newest version is stored in **version.json**, and only one e-mail will be sent per version. To reset this notification, delete **version.json**. 
 
 To also get notifications for beta and other pre-release versions, both `MAIL_ALERT_ON_NEW_VERSION` and `MAIL_ALERT_ON_NEW_PRERELEASE_VERSION` must be enabled.
+
+# Status Reports
+
+`MAIL_ALERT_STATUS_REPORTS` can be set to a number of days each status report will be sent. Set to 0 to disable.
+
+Sample report:
+```
+This is the regular Mr. OTCS status report.
+
+Report generated on: 2024-10-11 15:09:05
+Mr. OTCS version: 2.2.0
+
+Program started: 2024-10-10 15:06:54
+Program runtime: 1 day, 2 minutes, 10 seconds
+Current stream started: 2024-10-11 15:08:26
+Current stream duration: 0:00:39
+Number of videos played since last stream restart: 0
+Total number of videos played: 35
+
+Stream restarts: 0
+Stream errors: 1
+Stream downtime: 11 seconds
+Stream uptime rate: 99.99%
+
+1 stream error since last report:
+2024-10-11 15:08:24 - BackgroundProcessError: RTMP process ended unexpectedly, exit code 234
+```
