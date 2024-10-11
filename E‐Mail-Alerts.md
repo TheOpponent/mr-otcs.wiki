@@ -15,16 +15,16 @@ E-mails from Mr. OTCS will start with "[Mr. OTCS]" in the subject. This name can
 # E-mail Alert Triggers
 
 Event triggers currently include:
-* `MAIL_ALERT_ON_STREAM_DOWN`: Stream stops due to an error, and Mr. OTCS attempts to recover
-* `MAIL_ALERT_ON_STREAM_RESUME`: Stream resumes after recovering from an error
-* `MAIL_ALERT_ON_PROGRAM_ERROR`: Mr. OTCS exits due to an unrecoverable error (Only on exceptions caught during main loop; may not always trigger)
-* `MAIL_ALERT_ON_COMMAND`: The playlist reaches a `%MAIL` command
-* `MAIL_ALERT_ON_PLAYLIST_LOOP`: The playlist loops
-* `MAIL_ALERT_ON_PLAYLIST_STOP`: The playlist reaches a `%STOP` command and Mr. OTCS exits
-* `MAIL_ALERT_ON_PLAYLIST_END`: The playlist reaches the end, and `STOP_AFTER_LAST_VIDEO` is enabled
-* `MAIL_ALERT_ON_NEW_VERSION`: A new version of Mr. OTCS is available
-* `MAIL_ALERT_ON_NEW_PRERELEASE_VERSION`: A new pre-release version of Mr. OTCS is available
-* `MAIL_ALERT_STATUS_REPORTS`: A regular status report containing statistics for the stream and Mr. OTCS (see below for a sample report)
+* `MAIL_ALERT_ON_STREAM_DOWN`: Stream stops due to an error, and Mr. OTCS attempts to recover. Default is True.
+* `MAIL_ALERT_ON_STREAM_RESUME`: Stream resumes after recovering from an error. Default is True.
+* `MAIL_ALERT_ON_PROGRAM_ERROR`: Mr. OTCS exits due to an unrecoverable error (Only on exceptions caught during main loop; may not always trigger). Default is True.
+* `MAIL_ALERT_ON_COMMAND`: The playlist reaches a `%MAIL` command. If this is False, `%MAIL` commands are ignored. Default is True.
+* `MAIL_ALERT_ON_PLAYLIST_LOOP`: The playlist loops. Default is False.
+* `MAIL_ALERT_ON_PLAYLIST_STOP`: The playlist reaches a `%STOP` command and Mr. OTCS exits. Default is True.
+* `MAIL_ALERT_ON_PLAYLIST_END`: The playlist reaches the end, and `STOP_AFTER_LAST_VIDEO` is enabled. Default is True.
+* `MAIL_ALERT_ON_NEW_VERSION`: A new version of Mr. OTCS is available. Default is True. See **New Version Notifications** below.
+* `MAIL_ALERT_ON_NEW_PRERELEASE_VERSION`: A new pre-release version of Mr. OTCS is available. Default is False.
+* `MAIL_ALERT_STATUS_REPORTS`: A regular status report containing statistics for the stream and Mr. OTCS. See **Status Reports** below.
 
 If the stream stops due to loss of internet connectivity, no e-mail will be sent for the stream going offline as a result, but an e-mail will be sent after the connection is re-established.
 
