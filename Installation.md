@@ -117,6 +117,7 @@ cd ~ && git clone --depth 1 https://github.com/neckro/FFmpeg.git \
     - From pip:
         - _(Advanced)_ For developers, create a venv first: `python3 -m venv .venv && source .venv/bin/activate`
         - `pip install --upgrade pip && pip install -r requirements.txt`
+        - This will also install freezegun, which is required to run the unit tests.
 10. Install Pebble 5.0.3 from pip, as the packaged version (4.6.0) is currently not compatible with this script: `pip install pebble`
     - If you have issues with SSH upload, install Paramiko version 3.2.0 from pip as well: `pip install paramiko==3.2.0`
 11. Place video files and subdirectories into a single directory. This will be your `BASE_PATH`.
@@ -137,6 +138,8 @@ There are three types of entries that can be written in the playlist text file.
 - **Command** entries, which control the stream directly. These start with a percent sign `%`. These are the currently supported commands:
     - `%RESTART`, which forces the stream to restart. If the `STREAM_RESTART_BEFORE_VIDEO` or `STREAM_RESTART_AFTER_VIDEO` options are set, they will be played.
     - `%INSTANT_RESTART`, which forces the stream to restart but ignores `STREAM_RESTART_BEFORE_VIDEO` and `STREAM_RESTART_AFTER_VIDEO`. This can be used to define custom bumpers.
+    - `%MAIL`, which sends an e-mail alert when reached. This can be followed with a message to be included in the alert. See [E-Mail Alerts](https://github.com/TheOpponent/mr-otcs/wiki/E%E2%80%90Mail-Alerts) for more information.
+    - `%STOP`, which will end the stream when reached. The playlist will resume from the next line.
 - Comment lines starting with `#`, `;`, or `//` will be ignored. Blank lines will also be ignored.
 
  **[playlist_example.txt](https://github.com/TheOpponent/mr-otcs/blob/master/playlist_example.txt)** includes these instructions on inputting additional entry types. 
