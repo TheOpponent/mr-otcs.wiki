@@ -4,7 +4,7 @@ Version 2.2.0 adds a simple e-mail daemon that can send short alert messages for
 
 # Configuration
 
-A new section, `[Mail]`, has been added to **[config_default.ini](https://github.com/TheOpponent/mr-otcs/blob/8d9cc20858e1cc3320da770925aff75554c3ebb3/config_default.ini#L256-L331)**. Copy the section to your own **config.ini** file.
+A new section, `[Mail]`, has been added to **[config_default.ini](https://github.com/TheOpponent/mr-otcs/blob/e38bf401d8b97ff05ce322237906d4e3beca2374/config_default.ini#L269-L398)**. Copy the section to your own **config.ini** file.
 
 Included is a `MAIL_ENV_CONFIG` option to use environment variables instead of entering login information in plaintext. Currently, login via SSL and STARTTLS with a normal password is supported. It is recommended to use the same address for the From and To fields.
 
