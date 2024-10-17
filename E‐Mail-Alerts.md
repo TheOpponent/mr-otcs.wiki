@@ -18,7 +18,7 @@ Event triggers currently include:
 * `MAIL_ALERT_ON_STREAM_DOWN`: Stream stops due to an error, and Mr. OTCS attempts to recover. Default is True.
 * `MAIL_ALERT_ON_STREAM_RESUME`: Stream resumes after recovering from an error. Default is True.
 * `MAIL_ALERT_ON_PROGRAM_ERROR`: Mr. OTCS exits due to an unrecoverable error (Only on exceptions caught during main loop; may not always trigger). Default is True.
-* `MAIL_ALERT_ON_FILE_NOT_FOUND`: A file in the playlist was not found, but Mr. OTCS is configured not to exit. If `RETRY_ATTEMPTS` is -1, this alert is sent immediately since Mr. OTCS will begin retrying the file infinitely. Since it is likely multiple files could not be found, only one alert of this type will be sent per hour, with a warning to check the `BASE_PATH` to ensure there are no further missing files. Default is True.
+* `MAIL_ALERT_ON_FILE_NOT_FOUND`: A file in the playlist, `STREAM_RESTART_BEFORE_VIDEO`, or `STREAM_RESTART_AFTER_VIDEO` was not found, but Mr. OTCS is configured not to exit. If `RETRY_ATTEMPTS` is -1, this alert is sent immediately since Mr. OTCS will begin retrying the file infinitely. Since it is likely multiple files could not be found, only one alert of this type will be sent per hour, with a warning to check the `BASE_PATH` to ensure there are no further missing files. Default is True.
 * `MAIL_ALERT_ON_REMOTE_ERROR`: An error occurred when trying to upload the schedule file to the remote SSH server. Set to one of:
     * `fail_only` (default) to send an alert if the upload doesn't succeed after `REMOTE_UPLOAD_ATTEMPTS`
     * `all` to send an alert even if it eventually succeeds with a log of errors that occurred before it did
