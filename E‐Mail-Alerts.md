@@ -23,9 +23,9 @@ Event triggers currently include:
     * `fail_only` (default) to send an alert if the upload doesn't succeed after `REMOTE_UPLOAD_ATTEMPTS`
     * `all` to send an alert even if it eventually succeeds with a log of errors that occurred before it did
     * `off`
-* `MAIL_ALERT_ON_SCHEDULE_ERROR`: An error occurred when generating the schedule, such as upcoming files were not found or could not be read as video files. It is possible that errors with upcoming files may be resolved before they are played, such as a network share temporarily being unavailable. Default is True.These alerts are generated only once per hour or after the maximum length of a schedule defined in `SCHEDULE_UPCOMING_LENGTH`, whichever is longer.
+* `MAIL_ALERT_ON_SCHEDULE_ERROR`: An error occurred when generating the schedule, such as upcoming files were not found or could not be read as video files. It is possible that errors with upcoming files may be resolved before they are played, such as a network share temporarily being unavailable. Default is True. These alerts are generated only once per hour or after the maximum length of a schedule defined in `SCHEDULE_UPCOMING_LENGTH`, whichever is longer.
 * `MAIL_ALERT_ON_COMMAND`: The playlist reaches a `%MAIL` command. If this is False, `%MAIL` commands are ignored. Default is True.
-* `MAIL_ALERT_ON_PLAYLIST_LOOP`: The playlist loops. Default is False.
+* `MAIL_ALERT_ON_PLAYLIST_LOOP`: The playlist loops. Default is False. This alert is generated only once per hour.
 * `MAIL_ALERT_ON_PLAYLIST_STOP`: The playlist reaches a `%STOP` command and Mr. OTCS exits. Default is True.
 * `MAIL_ALERT_ON_PLAYLIST_END`: The playlist reaches the end, and `STOP_AFTER_LAST_VIDEO` is enabled. Default is True.
 * `MAIL_ALERT_ON_NEW_VERSION`: A new version of Mr. OTCS is available. Default is True. See **New Version Notifications** below.
@@ -36,7 +36,7 @@ If the stream stops due to loss of internet connectivity, no e-mail will be sent
 
 The new `%MAIL` playlist command added in version 2.2.0 can contain a message, such as `%MAIL The halfway point of the schedule is starting.`. The first 50 characters of the message will be included in the subject line, with the full message included in the body.
 
-Alerts regarding the playlist looping will be sent only once per hour. Any more such messages generated within the hour will be discarded.
+For alert types that are only generated once per hour, any more such messages generated within the hour will be discarded.
 
 # New Version Notifications
 The option `VERSION_CHECK_INTERVAL` in `[Misc]` controls how often new versions are checked. The check is performed even if `MAIL_ALERT_ON_NEW_VERSION` is disabled, with the only notification being given in standard output, which is very likely to be missed. Information on the newest version is stored in **version.json**, and only one e-mail will be sent per version. To reset this notification, delete **version.json**. 
