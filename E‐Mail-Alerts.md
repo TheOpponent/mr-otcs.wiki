@@ -51,18 +51,18 @@ Sample report:
 ```
 This is the regular Mr. OTCS status report.
 
-Report generated on: 2024-10-16 15:09:05
+Report generated: 2024-11-08 23:27:16
 
-Program started: 2024-10-15 15:06:54
-Program runtime: 1 day, 2 minutes, 10 seconds
-Current stream started: 2024-10-11 15:08:26
-Current stream duration: 0:00:39
-Number of videos played since last stream restart: 0
-Total number of videos played: 35
+Program started: 2024-10-19 00:27:06
+Program runtime: 21 days, 10 seconds
+Current stream started: 2024-11-07 10:07:02
+Current stream duration: 37:20:14
+Number of videos played since last stream restart: 84
+Total number of videos played: 1184
 
-Stream restarts: 0
-Stream errors: 1
-Stream downtime: 11 seconds
+Stream restarts: 7
+Stream errors: 3
+Stream downtime: 1 minute, 58 seconds
 Stream uptime rate: 99.99%
 
 1 stream error since last report:
