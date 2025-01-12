@@ -18,9 +18,7 @@ Mr. OTCS has been tested in Debian Linux, including Raspberry Pi 4B running Rasp
 - SSH access: To enable SSH, add a blank file named **ssh** to the root of the SD card.
 - At least `gpu_mem=128` in config.txt in the root of the SD card — Higher resolutions and framerates may need higher values.
 
-Starting with Bullseye, Raspberry Pi OS has deprecated the `h264_omx` codec and recommends `h264_v4l2m2m` instead. If you're using Raspberry Pi OS Lite Buster, `h264_omx` can be used there.
-
-Keep in mind that all models of the Raspberry Pi have a limit of 1080p30 for hardware decoding h.264 files.
+The default `MEDIA_PLAYER_ARGUMENTS` argument specifies `h264_v4l2m2m`, which is the recommended codec for Raspberry Pi OS Bullseye. If you're using Raspberry Pi OS Lite Buster, `h264_omx` can be used there. Raspberry Pi 5 does not have video encoding in hardware, so the software codec `h264` must be used, which will incur higher CPU usage. All previous models of the Raspberry Pi have a limit of 1080p30 for hardware decoding h.264 files.
 
 
 # Installation
